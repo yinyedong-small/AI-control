@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅游规划 Personal Agent（Web 端）市场调研</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23235f8c%27/%3E%3Cpath d=%27M9 9h14M9 16h14M9 23h9%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:#263445;background:#f4f7fa;font-size:16px;line-height:1.75}
+*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:0 auto;background:#fff;padding:24px 18px 60px}
+h1{font-size:30px;line-height:1.35;margin:8px 0 18px;text-wrap:balance}h2{font-size:24px;line-height:1.4;border-bottom:1px solid #dce3eb;padding-bottom:12px;margin-top:42px;text-wrap:balance}h3{font-size:20px;line-height:1.5;text-wrap:balance}h4{font-size:17px;line-height:1.5;margin:20px 0 8px}
+p,li,dd{overflow-wrap:anywhere}p{margin:12px 0;text-wrap:pretty}a{color:#1f5f94;text-decoration:underline;text-underline-offset:3px}a:focus-visible,.table-scroll:focus-visible{outline:3px solid #2870a5;outline-offset:3px}
+nav{background:#eef3f7;padding:14px 18px;margin:26px 0}nav ul{display:flex;gap:8px 24px;flex-wrap:wrap;list-style:none;padding:0;margin:0}nav a{display:inline-block;padding:8px 0}
+.muted{color:#5b6571;font-size:14px}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:1px 7px;font-size:14px;border:1px solid;border-radius:4px;white-space:nowrap}.confirmed{color:#235f8c;background:#eef5fb}.proposal{color:#875716;background:#fff7e8}.pending{color:#98493e;background:#fff0ee}
+.ref{font-size:14px}.original{border:1px solid #dce3eb;padding:14px 18px;margin:16px 0}.original p{margin:5px 0}
+.verdict{border-left:4px solid #235f8c;background:#eef5fb;padding:16px 20px;margin:22px 0}.verdict strong{display:block;font-size:19px;margin-bottom:6px}
+.metric-grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #dce3eb;border-bottom:1px solid #dce3eb;margin:22px 0}.metric{padding:16px 0;border-bottom:1px solid #dce3eb}.metric:last-child{border-bottom:0}.metric strong{display:block;font-size:30px;line-height:1.2;color:#235f8c;font-variant-numeric:tabular-nums}.metric span{font-size:14px;color:#5b6571}
+.table-scroll{overflow-x:auto;margin:18px 0;border:1px solid #dce3eb}table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;line-height:1.65}th,td{padding:10px 12px;border-bottom:1px solid #dce3eb;border-right:1px solid #dce3eb;text-align:left;vertical-align:top}th:last-child,td:last-child{border-right:0}tr:last-child td{border-bottom:0}th{background:#eef3f7;font-weight:600}tbody tr:nth-child(even) td{background:#fbfcfd}
+dl{display:grid;grid-template-columns:1fr;gap:0;margin:16px 0}dt{font-weight:600;margin-top:10px}dd{margin:0}.evidence{background:#f4f7fa;border-left:3px solid #8796a3;padding:12px 16px;margin:14px 0}.evidence p{margin:5px 0}
+.chart{margin:24px 0;border:1px solid #dce3eb;padding:16px 18px}.bar-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr 62px;gap:10px;align-items:center;margin:11px 0;font-size:14px}.bar-track{height:10px;background:#e7edf3}.bar-fill{height:10px;background:#345c7d}.bar-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.chart-note{font-size:13px;color:#5b6571;margin:12px 0 0}
+.loop{display:grid;grid-template-columns:1fr;gap:8px;border:1px solid #dce3eb;padding:16px;margin:22px 0}.loop-step{border-left:3px solid #345c7d;background:#f8fafc;padding:10px 12px}.loop-step b{display:block}.loop-step span{font-size:14px;color:#566270}
+.position-map{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto 32px;gap:8px;margin:22px 0}.axis-y{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:13px;color:#5b6571}.quadrants{display:grid;grid-template-columns:1fr 1fr;border:1px solid #8796a3}.quadrant{padding:16px;min-height:145px;border-right:1px solid #dce3eb;border-bottom:1px solid #dce3eb}.quadrant:nth-child(2),.quadrant:nth-child(4){border-right:0}.quadrant:nth-child(3),.quadrant:nth-child(4){border-bottom:0}.quadrant strong{display:block;margin-bottom:6px}.quadrant p{font-size:14px;margin:0;color:#566270}.quadrant.target{background:#eef5fb}.quadrant.target:after{content:'建议位置';display:inline-block;margin-top:8px;font-size:12px;border:1px solid #235f8c;color:#235f8c;padding:0 6px}.axis-x{grid-column:2;text-align:center;font-size:13px;color:#5b6571;align-self:center}
+.callout-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}.callout{border:1px solid #dce3eb;padding:14px 16px}.callout p{margin:6px 0 0;font-size:14px}.callout strong{display:block}
+figure{margin:24px 0;border:1px solid #dce3eb;padding:14px;border-radius:8px}figure h3{margin:0 0 10px}figcaption{font-size:14px;margin-top:14px;color:#4b5866}
+.source{border-top:1px solid #dce3eb;padding:12px 0}.source p{margin:5px 0}
+@media(min-width:768px){main{padding:40px 56px 72px}h1{font-size:36px}dl{grid-template-columns:130px minmax(0,1fr);gap:10px 16px}dt{margin:0}.metric-grid{grid-template-columns:repeat(3,1fr)}.metric{padding:18px;border-right:1px solid #dce3eb;border-bottom:0}.metric:nth-child(3n){border-right:0}.metric:nth-child(n+4){border-top:1px solid #dce3eb}.loop{grid-template-columns:repeat(4,1fr);gap:14px}.loop-step{position:relative}.loop-step:not(:last-child):after{content:'→';position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:#345c7d}.callout-grid{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}nav{display:none}h2,h3{break-after:avoid}a{color:inherit}figure,.metric,.callout,.quadrant{break-inside:avoid}.table-scroll{overflow:visible}table{min-width:0}p,li{orphans:3;widows:3}@page{size:A4;margin:18mm}}
+</style>
+</head>
+<body>
+<main>
+<header id="overview">
+<h1>旅游规划 Personal Agent（Web 端）市场调研</h1>
+<p>文档状态：调研初稿，待与需求评审合并</p>
+<p class="muted"><span class="badge confirmed">已证实</span> 为公开数据或产品事实；<span class="badge proposal">推断</span> 为基于证据的产品判断；<span class="badge pending">待验证</span> 需要用户研究确认。示意与建议不代表已批准方案。</p>
+<div class="original">
+<strong>本调研对齐的需求基线</strong>
+<p>一个个人旅行者在 Web 端与 agent 多轮完成规划；产品具备检索、I/O 控制、MCP、模型接口等底座；长期记忆与画像经 MCP 由太忆空间承担；最终成为越用越贴合的个人旅行 agent。</p>
+<p>本期不把真实预订交易、多人协作、语音和移动端作为核心范围。市场调研因此不再围绕“做一个全能 OTA”，而是回答：<strong>跨旅行长期记忆是否创造足够强的、可被用户感知的价值。</strong></p>
+</div>
+<div class="verdict">
+<strong>核心结论：方向成立，但差异化不在“能排行程”，而在“下一趟更懂我且我仍能控制”。</strong>
+<p>市场对 AI 旅行工具的使用意愿已经得到验证；对“可查看、可纠正、跨旅行延续的个人画像”的独立需求尚未被公开数据直接证明。竞品普遍强于实时检索、生成和交易，公开产品重心尚不是透明、可迁移的长期个人旅行记忆。因此，这是值得做用户验证的空位，而不是已经被证明的大众刚需。</p>
+</div>
+
+<nav aria-label="文档目录">
+<ul>
+<li><a href="#fit">与产品定位的匹配</a></li>
+<li><a href="#users">目标用户与场景</a></li>
+<li><a href="#demand">需求证据</a></li>
+<li><a href="#market">竞争格局</a></li>
+<li><a href="#gap">市场空位</a></li>
+<li><a href="#product">对需求的启示</a></li>
+<li><a href="#business">商业模式</a></li>
+<li><a href="#research">验证方案</a></li>
+<li><a href="#decisions">待决策问题</a></li>
+<li><a href="#sources">信息来源</a></li>
+</ul>
+</nav>
+
+<section id="fit">
+<h2>与产品定位的匹配：卖点应从“会规划”改成“会积累”</h2>
+<p><span class="badge proposal">推断</span> 需求文档的真正产品命题，不是用 AI 再写一份更快的攻略，而是把每次旅行中的稳定偏好、硬约束、已确认决定和处理经验沉淀为个人上下文，让下一次规划减少重复提问、重复解释和重复纠错。</p>
+<p><span class="badge confirmed">已证实</span> 旅游市场本身足够大。2025 年中国国内出游 65.22 亿人次，出游总花费 6.30 万亿元；在线旅行预订用户 5.15 亿人；生成式 AI 用户 6.02 亿人。旅游频率、在线决策习惯和 AI 使用基础均已存在。<a class="ref" href="#source-MKT-001">[MKT-001]</a><a class="ref" href="#source-MKT-002">[MKT-002]</a><a class="ref" href="#source-MKT-003">[MKT-003]</a></p>
+<p><span class="badge confirmed">已证实</span> 旅行 AI 已进入应用普及阶段。2025 年同程、飞猪、途牛、携程、去哪儿、马蜂窝密集上线 AI 行程能力，说明用户入口与产品供给都在快速成熟。<a class="ref" href="#source-MKT-007">[MKT-007]</a><a class="ref" href="#source-MKT-008">[MKT-008]</a><a class="ref" href="#source-MKT-009">[MKT-009]</a><a class="ref" href="#source-MKT-010">[MKT-010]</a></p>
+<p><span class="badge pending">待验证</span> “用户会重复为长期个人上下文买单”的结论则尚未成立。现有公开数据只能证明用户愿意使用 AI、愿意补充偏好、在意准确性，不能证明跨旅行记忆有足够的留存和付费价值。</p>
+<div class="callout-grid">
+<div class="callout"><strong>市场前提一：高频使用 AI</strong><p>94% 的中国受访旅客已在旅行某个环节用过 AI，68% 预计智能规划不久后普及。<a class="ref" href="#source-MKT-005">[MKT-005]</a></p></div>
+<div class="callout"><strong>市场前提二：高信任门槛</strong><p>只有 6% 完全信任 AI 输出，42% 总是核实结果。长期记忆会把一次错误放大到后续多次规划，因此透明和纠错不是附加项。</p></div>
+<div class="callout"><strong>市场前提三：重复输入确有痛点</strong><p>平台披露用户会在数月后重新打开过去的旅行对话继续询问，说明跨会话上下文有潜在价值，但目前只是平台行为观察。<a class="ref" href="#source-MKT-007">[MKT-007]</a></p></div>
+<div class="callout"><strong>市场前提四：竞品入口正在固化</strong><p>OTA 已掌握实时数据、预订和售后。新产品若正面复制交易能力，获胜概率低；更适合成为个人跨平台上下文层。</p></div>
+</div>
+</section>
+
+<section id="users">
+<h2>目标用户与场景：先服务会再次回来的人</h2>
+<p><span class="badge proposal">建议</span> 比起按年龄或城市划分，更应优先按“是否重复旅行、是否有稳定偏好、是否愿意使用 AI”划分。长期记忆产品必须依赖下一趟旅行才有机会体现价值。</p>
+<h3>三类优先人群</h3>
+<div class="table-scroll" tabindex="0" aria-label="目标用户表，可横向滚动">
+<table>
+<thead><tr><th>优先级</th><th>人群</th><th>典型任务</th><th>为什么值得优先验证</th><th>主要风险</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>每年 2—5 次、习惯自己规划的自由行用户</td><td>重复安排交通、住宿、路线；不断补充自己的节奏、预算、饮食和住宿偏好</td><td>有跨旅行复用机会；最可能感知“少解释、少修改”</td><td>可能已经把偏好存在备忘录或通用 AI 中，迁移成本高</td></tr>
+<tr><td>P0</td><td>约束复杂的个人规划者，如带老人儿童、饮食限制、行动限制</td><td>避免每天太赶、确认无障碍和饮食、协调预算</td><td>错误成本高，硬约束稳定，记忆价值显著</td><td>本期不做多人协作，只能服务账户主本人</td></tr>
+<tr><td>P1</td><td>5 天以上、多城市或出境自由行用户</td><td>研究目的地、比较路线、保存备选和既有行程</td><td>决策时间长、信息碎片多，更愿为效率付费</td><td>数据复杂度高，事实错误风险也更高</td></tr>
+<tr><td>暂缓</td><td>低频跟团游客、需要全自动下单的用户、团队用户</td><td>直接购买成品行程或多人共同编辑</td><td>与本期“个人、无交易、单人使用”的范围不匹配</td><td>会把产品拉向 OTA 或协作工具</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="badge pending">待验证</span> 马蜂窝披露其平台 AI 用户中独行占 42%、家庭游占 27%，80% 预算低于 6000 元，3—5 天为主流，6 天以上占 40%。该数据有平台自选择偏差，不能直接定义本产品用户，但可作为抽样配额参考。<a class="ref" href="#source-MKT-006">[MKT-006]</a></p>
+<div class="evidence">
+<p><strong>建议的用户任务陈述</strong></p>
+<p>当我准备下一次旅行时，我不想重新解释已经稳定的偏好和限制，也不想在同一个问题上再次返工；我希望 agent 带着可查看的历史上下文提出方案，并在它记错、记旧或推断过度时让我立刻纠正。</p>
+</div>
+<h3>四类场景如何对应记忆价值</h3>
+<div class="table-scroll" tabindex="0" aria-label="旅行场景与记忆价值表，可横向滚动">
+<table>
+<thead><tr><th>需求文档场景</th><th>用户真实任务</th><th>长期记忆价值</th><th>本期验证重点</th></tr></thead>
+<tbody>
+<tr><td>出发前多轮规划</td><td>目的地未定或已定，逐步比较路线、预算、住宿和时间</td><td>减少重复说明；复用已否掉的方案与原因</td><td>第二轮方案是否明显减少修改，而不是回答更像用户</td></tr>
+<tr><td>临行变更</td><td>天气、航班、预算或同行情况变化</td><td>区分稳定偏好与这次临时选择，不把临时变化永久写入</td><td>用户是否愿意确认写入；过期记忆是否被正确降权</td></tr>
+<tr><td>出行中即时求助</td><td>查开放时间、交通、餐厅替代和路线调整</td><td>就近调用饮食、行动、节奏和已选住宿等约束</td><td>记忆是否确实减少输入；错误是否能被来源与纠正机制兜住</td></tr>
+<tr><td>归来复盘</td><td>标记满意/不满意，决定“记住这次”</td><td>把真实体验转成下一次可复用的偏好或经验</td><td>用户能否理解哪些内容会被记住、影响什么、如何删除</td></tr>
+</tbody>
+</table>
+</div>
+<div class="loop" aria-label="跨旅行记忆价值闭环">
+<div class="loop-step"><b>第一次规划</b><span>冷启动；收集少量关键约束；生成结构化行程。</span></div>
+<div class="loop-step"><b>明确记住</b><span>用户确认稳定偏好、硬约束和已作废方案与原因。</span></div>
+<div class="loop-step"><b>下一次召回</b><span>只注入相关、时效可判断的画像和记忆。</span></div>
+<div class="loop-step"><b>少改一点</b><span>用户纠正更少，能力价值与留存才成立。</span></div>
+</div>
+<p class="muted">本产品的核心市场指标应是“同一用户下一趟旅行是否更省事”。单次生成速度、回答长度和使用次数不能单独证明长期记忆价值。</p>
+</section>
+
+<section id="demand">
+<h2>需求证据：AI 旅行意愿强，长期记忆要单独证明</h2>
+<p><span class="badge confirmed">已证实</span> 旅游业已形成规模化的在线决策与 AI 使用基础。下列数据说明“有用户、有习惯、有需求”，但不等于“用户一定需要一款独立 Web Agent”。</p>
+<div class="metric-grid">
+<div class="metric"><strong>65.22 亿</strong><span>2025 年国内居民出游人次，同比 +16.2%</span></div>
+<div class="metric"><strong>5.15 亿</strong><span>2025 年在线旅行预订用户，占网民 45.8%</span></div>
+<div class="metric"><strong>6.02 亿</strong><span>2025 年生成式 AI 用户，普及率 42.8%</span></div>
+<div class="metric"><strong>94%</strong><span>中国受访旅客已在旅行某个环节使用 AI</span></div>
+<div class="metric"><strong>57.2%</strong><span>受访青年使用 AI 智能规划路线</span></div>
+<div class="metric"><strong>73.5%</strong><span>受访青年认为跟 AI 去旅行会是未来方式</span></div>
+</div>
+<p class="muted">来源：政府旅游数据、国家数据局、CNNIC、CCTV 与 Booking.com 全球 AI 态度调查；口径与样本不同，不能直接相加。<a class="ref" href="#source-MKT-001">[MKT-001]</a><a class="ref" href="#source-MKT-002">[MKT-002]</a><a class="ref" href="#source-MKT-003">[MKT-003]</a><a class="ref" href="#source-MKT-004">[MKT-004]</a><a class="ref" href="#source-MKT-005">[MKT-005]</a></p>
+<figure aria-labelledby="trust-chart-title">
+<h3 id="trust-chart-title">“使用意愿”与“完全信任”之间存在明显落差</h3>
+<div class="chart" role="img" aria-label="中国旅客 AI 旅行使用与信任数据柱状图">
+<div class="bar-row"><span>旅行中用过 AI</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span class="bar-value">94%</span></div>
+<div class="bar-row"><span>预计 AI 规划将普及</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span class="bar-value">68%</span></div>
+<div class="bar-row"><span>青年用 AI 规划路线</span><div class="bar-track"><div class="bar-fill" style="width:57.2%"></div></div><span class="bar-value">57.2%</span></div>
+<div class="bar-row"><span>总是核实 AI 结果</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span class="bar-value">42%</span></div>
+<div class="bar-row"><span>接受 AI 独立决策</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-value">12%</span></div>
+<div class="bar-row"><span>完全信任 AI 内容</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span class="bar-value">6%</span></div>
+</div>
+<figcaption>Booking.com 调查覆盖 33 个市场、37,325 人，其中中国大陆样本 2,018 人；“青年用 AI 规划路线”来自《2025 中国青年旅游观察报告》，不是同一调查，不作直接比较。</figcaption>
+</figure>
+<p><span class="badge confirmed">已证实</span> 旅游场景的事实错误并非抽象风险。齐鲁晚报的实测中，通用大模型给出了不存在的直飞航线、错误航班号和不合理的开放/交通信息，用户需要再次核实。这直接支持需求文档中“来源与抓取时间必须进入最终行程”的设计。<a class="ref" href="#source-MKT-013">[MKT-013]</a></p>
+<h3>这些数据支持什么，不支持什么</h3>
+<div class="callout-grid">
+<div class="callout"><strong>支持：AI 是合理入口</strong><p>用户已经习惯通过自然语言进行旅行研究和规划，不需要从零教育“和 AI 一起规划”。</p></div>
+<div class="callout"><strong>支持：可信度是核心门槛</strong><p>用户愿意用 AI，但并未把决策权交给 AI。来源、确认、纠错和“这次是否用了历史”都必须可见。</p></div>
+<div class="callout"><strong>不支持：用户一定需要下载或打开独立 Web 产品</strong><p>通用 AI 和 OTA 已经占据入口。产品必须证明跨旅行上下文、结构化行程和权限控制带来明显额外价值。</p></div>
+<div class="callout"><strong>不支持：长期记忆本身足以形成护城河</strong><p>模型记忆、插件与 MCP 都可被复制。壁垒更可能来自高质量旅游数据、用户纠错反馈、体验设计、信任和持续使用。</p></div>
+</div>
+<p><span class="badge pending">待验证</span> 目前没有权威数据直接测量“透明、可编辑的长期旅行画像”的用户需求、使用频率或付费意愿。这是本项目最需要原创研究补上的证据，而不是靠行业宏观数字替代。</p>
+</section>
+
+<section id="market">
+<h2>竞争格局：强在单次规划，未必强在个人上下文</h2>
+<p><span class="badge proposal">推断</span> 2025 年之后，“能生成一份可预订行程”已经是基础能力。对本文产品更有意义的竞争维度是：是否跨旅行保留上下文、是否让用户看见和修改记忆、是否能解释“为什么这样推荐”、是否保留用户对高风险动作的控制。</p>
+<div class="table-scroll" tabindex="0" aria-label="竞争类别表，可横向滚动">
+<table>
+<thead><tr><th>替代方案</th><th>代表</th><th>优势</th><th>与本产品的关系</th></tr></thead>
+<tbody>
+<tr><td>OTA 规划 + 交易</td><td>携程、飞猪、同程、去哪儿、途牛</td><td>实时数据、价格、订单、售后、流量；能直接完成预订</td><td>最强供给型竞品，但产品公开重心是单次旅程闭环与交易</td></tr>
+<tr><td>通用 AI</td><td>豆包、DeepSeek、元宝、ChatGPT 等</td><td>使用方便、覆盖广、成本低，已被用户用于灵感和初稿</td><td>最强替代品；垂直产品必须胜在旅游结构化数据、来源和长期一致性</td></tr>
+<tr><td>内容社区</td><td>马蜂窝、小红书、抖音</td><td>目的地内容、体验感、种草和真实用户表达</td><td>强在发现与灵感；长期偏好和可执行行程不是其主要界面</td></tr>
+<tr><td>人工定制</td><td>旅行社、独立定制师</td><td>复杂需求理解、责任承担、服务经验</td><td>可作为质量基准，也提示未来“AI + 人工兜底”的可能</td></tr>
+<tr><td>现状替代</td><td>备忘录、Excel、收藏夹、聊天记录</td><td>用户完全控制，无需再装一个产品</td><td>本产品必须比这些方式更自动、更可检索、更少维护</td></tr>
+<tr><td>城市/景区智能体</td><td>上海“沪小游”、杭州“杭小忆”、景区助手</td><td>本地资源、公共服务、官方信息</td><td>可成为外部工具来源；单点服务难以承担跨城市个人记忆</td></tr>
+</tbody>
+</table>
+</div>
+<h3>关键竞品的能力重心</h3>
+<div class="table-scroll" tabindex="0" aria-label="竞品能力对照表，可横向滚动">
+<table>
+<thead><tr><th>产品</th><th>公开可见能力</th><th>强项</th><th>长期记忆产品的启示</th></tr></thead>
+<tbody>
+<tr><td>携程 AI 行程助手</td><td>实时数据、POI、预订、订单导入、地图编辑、人工定制师</td><td>数据、供给和履约</td><td>不要把实时交易当作首版正面战场；可用官方链接或后续接口连接</td></tr>
+<tr><td>飞猪“问一问”</td><td>多智能体、实时价库、预算修改、局部编辑、拍照讲解</td><td>Agent 编排与执行体验</td><td>工具调用是底座，产品价值应是跨会话积累与用户可控</td></tr>
+<tr><td>同程“程心 AI”</td><td>DeepSeek 推理、行程规划、机酒预订、多语言中国行程</td><td>微信分发与规模测试</td><td>入口和分发可能比额外功能更关键</td></tr>
+<tr><td>马蜂窝 AI 助手</td><td>深度攻略、备选方案、餐厅与酒店服务、翻译</td><td>内容资产与“反同质化”</td><td>“便宜、小众、不踩雷、少人”是值得进入用户画像的语义维度</td></tr>
+<tr><td>通用大模型</td><td>对话、搜索、文件、部分记忆能力</td><td>低门槛、普遍适用</td><td>需要让用户清楚感到“它记得的是可核验的旅行上下文”</td></tr>
+<tr><td>Booking / Expedia</td><td>AI 规划与全球供应结合；Expedia 收购 Layla</td><td>品牌、供应、全球购买</td><td>头部 OTA 会把优秀规划能力吸收进交易体系，独立产品需要可组合定位</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="badge confirmed">已证实</span> Expedia Group 于 2026 年 7 月完成对 Layla 的收购，目标是将 AI 原生规划与自身供应和预订技术结合。这说明 AI 规划是头部 OTA 的战略入口，也说明独立规划工具的商业化可能依赖订阅、顾问或并入更大的供应体系。<a class="ref" href="#source-MKT-012">[MKT-012]</a></p>
+<div class="evidence">
+<p><strong>不要从竞品存在直接推出“没有机会”</strong></p>
+<p>如果大厂都把记忆做成平台内功能，本产品仍可竞争的前提是：记忆可携带、可解释、可编辑，且横跨多个信息源和旅行。反过来，如果用户觉得 OTA 内的记忆已经足够，本产品就会退化成技术演示。</p>
+</div>
+</section>
+
+<section id="gap">
+<h2>市场空位：做“个人旅行上下文层”，不抢 OTA 的交易层</h2>
+<div class="position-map" role="img" aria-label="竞争位置示意：交易深度与长期个人记忆两个维度">
+<div class="axis-y">长期个人记忆与可控性</div>
+<div class="quadrants">
+<div class="quadrant"><strong>单次全能助手</strong><p>强生成与执行，但偏好主要停留在当前会话。</p></div>
+<div class="quadrant target"><strong>个人旅行上下文层</strong><p>跨旅行记忆、可解释画像、结构化行程，先不承担完整交易。</p></div>
+<div class="quadrant"><strong>普通聊天工具</strong><p>低门槛、低成本，但旅游事实与产物不稳定。</p></div>
+<div class="quadrant"><strong>OTA 与内容平台</strong><p>实时数据、预订、内容与售后强，但个人长期上下文不是公开主卖点。</p></div>
+</div>
+<div></div><div class="axis-x">实时数据与交易深度 →</div>
+</div>
+<p class="muted">示意图为分析判断，不是市场份额或定量定位图。</p>
+<h3>建议的差异化能力</h3>
+<dl>
+<dt>跨旅行连续性</dt><dd>保留稳定偏好、硬约束、已作废决定及原因，而不是重复生成互不相关的行程。</dd>
+<dt>记忆可解释</dt><dd>每条画像属性都能下钻到原句、来源、置信度、最近确认时间和影响范围。</dd>
+<dt>用户可控</dt><dd>写入可确认、修改可追溯、删除可验证；agent 不得把一次临时选择永久化。</dd>
+<dt>旅游专属产物</dt><dd>结构化行程、版本、预算、来源和备选方案比长文本更能支撑后续变更。</dd>
+<dt>事实与记忆分层</dt><dd>实时事实走检索并标来源；个人偏好走记忆并标时效；二者不能在回答中混成同一种“事实”。</dd>
+</dl>
+<h3>不能当差异化卖点的内容</h3>
+<p><span class="badge proposal">推断</span> 接入 MCP、支持多个模型、展示执行轨迹、能导出 Markdown、有一个好看的聊天框，都是基础设施或门槛能力。用户不会因为这些功能本身持续回来。真正的价值仍要落在“更少重复解释、更少纠错、更有掌控感”。</p>
+<div class="verdict">
+<strong>建议定位句</strong>
+<p>一个记得你的旅行方式、但不会替你擅自定义你的个人旅行 Agent：每次规划更少重复，每个推荐有依据，每条记忆都能改。</p>
+</div>
+</section>
+
+<section id="product">
+<h2>对需求的启示：P0 要守住信任，P1 再追求“更懂我”</h2>
+<p><span class="badge proposal">建议</span> 需求文档中的 32 条功能不需要等市场全部验证后才做，因为其中大部分是在构造安全的 Agent 底座。市场研究更应决定：哪些差异化能力值得优先验证，哪些功能虽然先进但不应抢走首版资源。</p>
+<div class="table-scroll" tabindex="0" aria-label="需求与市场证据映射表，可横向滚动">
+<table>
+<thead><tr><th>能力</th><th>对应需求</th><th>市场依据</th><th>建议优先级</th><th>首版验收重点</th></tr></thead>
+<tbody>
+<tr><td>Web 对话工作台</td><td>REQ-001、REQ-007、REQ-008</td><td>用户已习惯 AI 对话，但需要看见执行依据与随时中断</td><td>P0 必须</td><td>回答、轨迹与写入确认同屏，不制造假进度</td></tr>
+<tr><td>联网检索与来源引用</td><td>REQ-010—REQ-013</td><td>航班、开放时间、票价等错误会直接破坏信任</td><td>P0 必须</td><td>无来源的时效信息不得进入最终行程</td></tr>
+<tr><td>工具权限分级</td><td>REQ-014、REQ-032</td><td>低信任与高隐私敏感并存，写入和外部动作不得静默执行</td><td>P0 必须</td><td>写入、删除、导出均可见、可拒、可追溯</td></tr>
+<tr><td>记忆召回与复杂度分级</td><td>REQ-018、REQ-019</td><td>用户愿用 AI，但反感无关、过度或过期的个性化</td><td>P0 必须</td><td>召回原因、层级和时效可解释；事实问题不过度召回</td></tr>
+<tr><td>记忆写入判定与确认</td><td>REQ-020、REQ-021</td><td>一次记错会污染后续多趟旅行；信任是长期价值的前提</td><td>P0 必须</td><td>候选记忆带原句、影响范围与去重/冲突提示</td></tr>
+<tr><td>画像面板与置信度</td><td>REQ-022—REQ-024</td><td>“被理解”必须能被看见和纠正，否则容易被视为黑盒监控</td><td>P0 必须</td><td>每个维度可下钻到依据；依据不足就明确留空</td></tr>
+<tr><td>结构化行程与版本</td><td>REQ-028</td><td>长期记忆需要引用“哪一版行程”，纯文本无法可靠回溯</td><td>P0 必须</td><td>版本可比较、可回滚，行程变更能生成记忆候选</td></tr>
+<tr><td>经验规则学习</td><td>REQ-025</td><td>“先定交通再排景点”等经验可能提升复用，但价值未证实</td><td>P1 实验</td><td>先测是否减少修改，再决定是否扩大自动学习</td></tr>
+<tr><td>保留与遗忘</td><td>REQ-027</td><td>硬约束应长期保留，临时内容需要降权；用户对删除可控性敏感</td><td>P1 必做但可简化</td><td>过期、软删除和用户可恢复的边界必须透明</td></tr>
+<tr><td>行程变更同步记忆</td><td>REQ-029</td><td>临行变化是需求文档中的四类核心场景之一</td><td>P1</td><td>只同步已确认决定，不把试探方案持久化</td></tr>
+<tr><td>自动预订、支付、多人协作</td><td>本期范围外</td><td>竞争激烈且带来履约、合规与权限复杂度</td><td>不做</td><td>以官方链接或导出/分享替代，等待单独评审</td></tr>
+</tbody>
+</table>
+</div>
+<h3>产品价值应如何表达</h3>
+<div class="callout-grid">
+<div class="callout"><strong>第一次使用</strong><p>“不用写完整需求，Agent 会问最关键的 4—6 个问题。”</p></div>
+<div class="callout"><strong>第二次规划</strong><p>“不用重申已知偏好，但它会先让你确认哪些信息仍有效。”</p></div>
+<div class="callout"><strong>发生冲突</strong><p>“这次可以吃辣，不等于以前不吃辣是假的；Agent 会展示冲突而不是偷偷覆盖。”</p></div>
+<div class="callout"><strong>建立信任</strong><p>“每个推荐能看依据，每条记忆能看来源，每个自动结论都有置信度。”</p></div>
+</div>
+<p><span class="badge proposal">建议</span> 首版不要用“越用越懂你”作为不可验证的营销承诺。应拆成可观察承诺：重复输入减少、修改轮次减少、记忆污染可纠正、用户能说明系统为何这样推荐。</p>
+</section>
+
+<section id="business">
+<h2>商业模式：先验证跨旅行价值，再验证付费</h2>
+<p><span class="badge proposal">推断</span> 在“不做交易收单”的本期范围内，佣金不是主要收入来源。更匹配的早期假设是消费者订阅、分阶段免费额度或高复杂度规划增值服务；B2B 可作后续方向，但不应改变当前个人 Agent 的产品边界。</p>
+<div class="table-scroll" tabindex="0" aria-label="商业模式对比表，可横向滚动">
+<table>
+<thead><tr><th>模式</th><th>如何测试</th><th>优势</th><th>风险</th></tr></thead>
+<tbody>
+<tr><td>消费者订阅</td><td>真实用户连续完成两趟旅行，在第二趟前触达付费墙或升级入口</td><td>与“长期记忆、持续服务”价值一致</td><td>旅游低频；用户可能认为通用 AI 足够</td></tr>
+<tr><td>免费额度 + 增值</td><td>限制同时进行的行程、高级模型、额外记忆容量或人工审核</td><td>降低首次试用门槛</td><td>额度设计容易被理解为故意卡功能</td></tr>
+<tr><td>高复杂行程付费</td><td>对多城市、长周期、强约束用户提供深度检索和人工复核</td><td>价值更容易量化，客单可能更高</td><td>服务成本高，偏离纯 Agent 产品</td></tr>
+<tr><td>B2B Copilot</td><td>给定制师或小型旅行社复用画像与行程结构</td><td>付费方明确，可能更早产生收入</td><td>需要额外权限、数据隔离和销售能力</td></tr>
+<tr><td>交易导流</td><td>点击官方链接后验证转化</td><td>不承担支付与售后</td><td>本期范围未确认；佣金与用户体验容易冲突</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="badge confirmed">已证实</span> 海外 Layla 被报道约有 3 万名付费会员、年费约 50 欧元，并采用“AI + 真人顾问”提升复杂旅行转化。这说明部分复杂旅行者存在付费可能，但不能直接外推到中国市场或本产品。<a class="ref" href="#source-MKT-014">[MKT-014]</a></p>
+<div class="evidence">
+<p><strong>建议采用的价值指标</strong></p>
+<p>第二趟旅行活跃率、跨旅行召回采纳率、同一用户第二次规划的修改轮次、记忆污染率、主动删除率、升级点击率与真实付费率。仅看注册量、消息数或单次行程满意度，会把一次性尝鲜误判为长期需求。</p>
+</div>
+<p><span class="badge pending">待验证</span> 价格、免费额度和包装方式不应在访谈中凭口头意愿决定。应先让用户完成一次真实规划和一次回访，再观察其是否愿意为第二趟的上下文复用付费。</p>
+</section>
+
+<section id="research">
+<h2>验证方案：用两趟旅行证明“改动变少”</h2>
+<p><span class="badge proposal">建议</span> 最有价值的实验不是再问“你想不想要 AI 规划”，而是让同一用户完成两次有关联的旅行任务，观察第二趟是否真的因为记忆而减少重复输入、澄清和纠正。</p>
+<h3>建议的样本与节奏</h3>
+<div class="table-scroll" tabindex="0" aria-label="用户研究计划表，可横向滚动">
+<table>
+<thead><tr><th>活动</th><th>样本</th><th>要回答的问题</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>深度访谈</td><td>15—20 人</td><td>用户跨旅行到底重复解释什么；哪些信息值得记；何时觉得被冒犯</td><td>用户任务、记忆类型、信任触发点</td></tr>
+<tr><td>定量问卷</td><td>150—200 人</td><td>偏好信息重述频率、AI 工具使用、隐私边界、付费排序</td><td>可比较的痛点强度与人群差异</td></tr>
+<tr><td>两轮原型测试</td><td>8—10 人</td><td>第一次规划后确认记忆，下一次是否能少输入、少修改</td><td>核心价值是否成立</td></tr>
+<tr><td>人工 concierge</td><td>5—8 人</td><td>真实旅行中由人模拟 Agent 完成跨旅程记忆与复规划</td><td>先验证服务闭环，再决定产品自动化程度</td></tr>
+<tr><td>付费意向测试</td><td>30—50 人</td><td>第二趟前是否愿意付费升级、订阅或购买高复杂服务</td><td>价格锚点与包装方向</td></tr>
+</tbody>
+</table>
+</div>
+<h3>访谈配额与筛选</h3>
+<ul>
+<li><span class="badge proposal">建议</span> 过去 12 个月至少自由行 2 次的用户 8—10 人；至少有一次正在计划的下一趟旅行，确保能测试跨旅程价值。</li>
+<li><span class="badge proposal">建议</span> 有饮食、行动、老人儿童等稳定约束的个人规划者 5 人。</li>
+<li><span class="badge proposal">建议</span> 使用过 AI 规划且发生过纠错或放弃的用户 4 人。</li>
+<li><span class="badge proposal">建议</span> 对隐私或个性化明显敏感的用户 3 人，用于发现“被监视”和记忆失控风险。</li>
+<li><span class="badge proposal">建议</span> 四类样本均覆盖“愿意用 AI”和“主要用搜索/攻略”两种习惯，避免只访谈技术爱好者。</li>
+</ul>
+<h3>需要验证的五条核心假设</h3>
+<div class="table-scroll" tabindex="0" aria-label="核心假设验证表，可横向滚动">
+<table>
+<thead><tr><th>编号</th><th>假设</th><th>观察方式</th><th>若假设不成立</th></tr></thead>
+<tbody>
+<tr><td>H1</td><td>同一用户下一趟旅行存在足够多的重复上下文，值得被长期保存</td><td>让用户对比两趟规划中的重复输入、重复解释和重复纠错</td><td>缩小到少数高复杂或高约束人群，重新评估市场大小</td></tr>
+<tr><td>H2</td><td>用户更在意准确地记住少数硬约束，而不是记住所有聊天内容</td><td>对候选记忆排序；观察哪些被确认、编辑、删除</td><td>降低自动记忆范围，把产品定位为结构化旅行档案</td></tr>
+<tr><td>H3</td><td>可见、可改、可删能显著提升接受度</td><td>A/B 对比“写入确认卡”和“静默写入 + 面板可查”</td><td>减少确认频率，只在出错成本高的信息上确认</td></tr>
+<tr><td>H4</td><td>用户能感知第二趟“更省事”，并愿意为此回来</td><td>记录第二趟输入量、澄清轮次、修改轮次与回访</td><td>不把长期记忆作为主价值，转向单次高复杂规划</td></tr>
+<tr><td>H5</td><td>至少一部分用户愿意为持续上下文付费</td><td>真实付费墙、预约金或人工服务购买，而非意愿题</td><td>保留免费工具或转向 B2B，不假设消费订阅成立</td></tr>
+</tbody>
+</table>
+</div>
+<h3>访谈问题</h3>
+<ol>
+<li>请分别讲最近一次和上一次旅行的规划过程。哪些信息你每次都要重新输入或重新确认？</li>
+<li>你有没有依赖备忘录、收藏夹、Excel、聊天记录或通用 AI 保存自己的旅行偏好？为什么？</li>
+<li>哪些偏好和限制是长期稳定的，哪些每次都会变？你怎么区分它们？</li>
+<li>如果系统说“根据你过去的习惯”，你会觉得贴心、打扰，还是被监视？为什么？</li>
+<li>你希望系统自动记住哪些内容？哪些必须先问你？哪些绝对不能记？</li>
+<li>发现它记错了一个偏好后，你希望怎样纠正？是否还愿意继续使用？</li>
+<li>如果第二趟规划少花一半时间，但仍需要你确认关键信息，这算不算价值？</li>
+<li>你愿意为跨旅行记忆、画像控制、深度检索或人工复核分别付多少费用？更偏好按次还是订阅？</li>
+</ol>
+<h3>原型任务</h3>
+<ol>
+<li>首次进入：完成 4—6 个冷启动问题，跳过至少一项。</li>
+<li>第一次规划：生成一份包含预算和每日安排的行程。</li>
+<li>写入确认：判断“不吃辣”是否应该被长期记住，并编辑影响范围。</li>
+<li>发生冲突：用户这次说“可以吃辣”，系统如何处理新旧记忆。</li>
+<li>归来复盘：指出哪些行程选择需要记入下次规划。</li>
+<li>第二次规划：在少输入的前提下生成新行程，并统计用户修改次数。</li>
+</ol>
+<div class="evidence">
+<p><strong>建议的阶段门槛</strong></p>
+<p>只有在同一用户完成第二趟任务后，仍能观察到输入减少、修改减少、记忆误写可控且用户愿意继续使用时，才应扩大开发。若价值只体现在“第一次回答很惊艳”，更接近一次性生成工具，而不是 Personal Agent。</p>
+</div>
+</section>
+
+<section id="decisions">
+<h2>待决策问题：这些答案会改变产品与市场结论</h2>
+<dl>
+<dt>记忆默认自动写入还是逐次确认？</dt><dd><span class="badge pending">待验证</span> 市场证据更支持“按类型混合”：硬约束、敏感偏好与已作废决定显式确认；低风险候选先进入待确认区。建议用原型测试确认确认频率和打断感。</dd>
+<dt>画像是否需要主动出现在对话中？</dt><dd><span class="badge pending">待验证</span> 适度主动可以建立“记得我”的感知，频繁展示可能触发监视感。建议仅在推荐依赖历史偏好时显示一句可展开依据，其余进入画像面板。</dd>
+<dt>平台统一提供太忆空间凭证，还是用户自带？</dt><dd><span class="badge pending">待确认</span> 这是账号、成本与信任问题。消费者产品优先降低接入门槛，B 端或高级用户再考虑自带 Key。</dd>
+<dt>记忆保留多久，删除能否彻底？</dt><dd><span class="badge pending">待确认</span> 用户研究应直接测试对“软删除”“过期”“可恢复”的理解；如果用户期待彻底删除而供应商只能软删除，对外承诺必须收窄。</dd>
+<dt>本期是否需要比价和预订跳转？</dt><dd><span class="badge proposal">建议</span> 当前产品范围不做交易，可先给方案、官方链接和可导出清单。若验证显示交易断点严重影响使用，再单独评估接口与合规，不应在首版顺带引入。</dd>
+<dt>是否支持多人共享同一份行程？</dt><dd><span class="badge proposal">建议</span> 维持本期不支持。可与“分享只读版本”区分，避免个人画像与同行人权限被混在一起。</dd>
+<dt>什么情况下应停止或转向？</dt><dd><span class="badge proposal">建议</span> 若第二趟仍需要大量重述、用户无法理解记忆为何产生、或愿意付费者只集中在极小众高复杂场景，应缩小定位或转向 B2B 规划 Copilot，而不是继续堆功能。</dd>
+</dl>
+</section>
+
+<section id="sources">
+<h2>信息来源</h2>
+<div class="source" id="source-MKT-001"><p><strong>[MKT-001]</strong> 中国政府网：《2025 年国内居民出游人次超 65 亿》，2026-01-26。</p><p><a href="https://www.gov.cn/lianbo/202601/content_7056125.htm">https://www.gov.cn/lianbo/202601/content_7056125.htm</a></p></div>
+<div class="source" id="source-MKT-002"><p><strong>[MKT-002]</strong> CNNIC：第 57 次《中国互联网络发展状况统计报告》，2026-02-05。</p><p><a href="https://www.cnnic.net.cn/n4/2026/0304/c88-11549.html">https://www.cnnic.net.cn/n4/2026/0304/c88-11549.html</a></p></div>
+<div class="source" id="source-MKT-003"><p><strong>[MKT-003]</strong> 中国旅游新闻网：《数字中国发展报告（2025 年）》发布，在线旅行预订用户达 5.15 亿，2026-06-10。</p><p><a href="https://www.ctnews.com.cn/dongtai/content/2026-06/10/content_188321.html">https://www.ctnews.com.cn/dongtai/content/2026-06/10/content_188321.html</a></p></div>
+<div class="source" id="source-MKT-004"><p><strong>[MKT-004]</strong> 央视网：《2025 中国青年旅游观察报告》相关数据，2025-05-21。</p><p><a href="https://culture-travel.cctv.cn/2025/05/21/ARTIshzlmo9MRtmxjKwNrbRO250521.shtml">https://culture-travel.cctv.cn/2025/05/21/ARTIshzlmo9MRtmxjKwNrbRO250521.shtml</a></p></div>
+<div class="source" id="source-MKT-005"><p><strong>[MKT-005]</strong> Booking.com：《期待与审慎并存：首次全球 AI 态度报告》，中国样本 2,018 人；全球样本 37,325 人。</p><p><a href="https://news.booking.com/zh-chs/%E6%9C%9F%E5%BE%85%E4%B8%8E%E5%AE%A1%E6%85%8E%E5%B9%B6%E5%AD%98-%EF%BC%9ABooking-.com%E7%BC%A4%E5%AE%A2%E9%A6%96%E6%AC%A1%E5%8F%91%E5%B8%83%E5%85%A8%E7%90%83AI%E6%80%81%E5%BA%A6%E6%8A%A5%E5%91%8A/">官方报告页面</a></p></div>
+<div class="source" id="source-MKT-006"><p><strong>[MKT-006]</strong> 中国城市网：马蜂窝《2026 人工智能 + 旅游趋势报告》及用户画像，2026-03-05。</p><p><a href="https://www.zgcsb.com/news/pinDao/2026-03/05/ma_654529.html">https://www.zgcsb.com/news/pinDao/2026-03/05/ma_654529.html</a></p></div>
+<div class="source" id="source-MKT-007"><p><strong>[MKT-007]</strong> 中国经济网：飞猪《2025 年旅行 AI 指数》及“问一问”使用数据，2025-12-23。</p><p><a href="https://www.ce.cn/cysc/newmain/yc/jsxw/202512/t20251223_2661063.shtml">https://www.ce.cn/cysc/newmain/yc/jsxw/202512/t20251223_2661063.shtml</a></p></div>
+<div class="source" id="source-MKT-008"><p><strong>[MKT-008]</strong> InfoQ：飞猪“问一问”的多智能体架构与实战，2025-12-20。</p><p><a href="https://view.inews.qq.com/k/20251220A02IMQ00">https://view.inews.qq.com/k/20251220A02IMQ00</a></p></div>
+<div class="source" id="source-MKT-009"><p><strong>[MKT-009]</strong> 中国民航网：携程 AI 行程助手双端上线，2025-09-16。</p><p><a href="http://caacnews.com.cn/1/7/202509/t20250916_1389990.html">http://caacnews.com.cn/1/7/202509/t20250916_1389990.html</a></p></div>
+<div class="source" id="source-MKT-010"><p><strong>[MKT-010]</strong> 中国经济网/工人日报：多家平台上线 AI 旅行工具，用起来靠谱吗，2025-09-25。</p><p><a href="https://www.ce.cn/xwzx/gnsz/gdxw/202509/t20250925_2488056.shtml">https://www.ce.cn/xwzx/gnsz/gdxw/202509/t20250925_2488056.shtml</a></p></div>
+<div class="source" id="source-MKT-011"><p><strong>[MKT-011]</strong> 人民网：同程“程心 AI”与 DeepSeek 融合，首批 210 万用户体验，2025-03-07。</p><p><a href="https://m.people.cn/n4/2025/0307/c125-21557089.html">https://m.people.cn/n4/2025/0307/c125-21557089.html</a></p></div>
+<div class="source" id="source-MKT-012"><p><strong>[MKT-012]</strong> Expedia Group：收购 Layla，加速 AI 驱动的行程规划与预订战略，2026-07-31。</p><p><a href="https://ir.expediagroup.com/news-and-events/news/news-details/2026/Expedia-Group-acquires-Layla-accelerating-its-AI-powered-trip-planning-and-booking-strategy/default.aspx">Expedia Group 官方公告</a></p></div>
+<div class="source" id="source-MKT-013"><p><strong>[MKT-013]</strong> 齐鲁晚报：频繁“踩坑”，AI 旅游攻略有不少“幻觉”，2026-06-22。</p><p><a href="https://epaper.qlwb.com.cn/mobile/qlwb/content/20260622/ArticelA02003FM.htm">https://epaper.qlwb.com.cn/mobile/qlwb/content/20260622/ArticelA02003FM.htm</a></p></div>
+<div class="source" id="source-MKT-014"><p><strong>[MKT-014]</strong> 腾讯新闻：Layla 的发展路径、订阅与 AI + 真人顾问模式分析，2026-08-05。以下为二手媒体披露，未按统一口径审计。</p><p><a href="https://view.inews.qq.com/k/20260805A0BM9100">https://view.inews.qq.com/k/20260805A0BM9100</a></p></div>
+<div class="source" id="source-MKT-015"><p><strong>[MKT-015]</strong> 团队需求文档：《旅游规划 Personal Agent（Web 端）需求分析》，2026-11-29。用于定义目标用户、本期范围、四类场景、P0/P1 与质量指标。</p></div>
+<p class="muted">数据说明：宏观旅游与互联网数据来自政府及公共机构；产品使用量来自平台披露；调查数据可能因样本、地域和“使用 AI”的定义不同而存在差异。本文将市场事实、产品推断与待验证假设分开标注。</p>
+</section>
+
+</main>
+</body>
+</html>

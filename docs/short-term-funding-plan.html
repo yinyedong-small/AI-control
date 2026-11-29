@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅游规划 Personal Agent 短期资金规划（AI 协同全栈开发版）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --confirmed-bg: #dbeafe;
+    --confirmed-fg: #1d4ed8;
+    --suggest-bg: #fef3c7;
+    --suggest-fg: #92400e;
+    --pending-bg: #fee2e2;
+    --pending-fg: #b91c1c;
+    --accent: #0f766e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    line-height: 1.3;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .b-confirmed { background: var(--confirmed-bg); color: var(--confirmed-fg); }
+  .b-suggest { background: var(--suggest-bg); color: var(--suggest-fg); }
+  .b-pending { background: var(--pending-bg); color: var(--pending-fg); }
+  .summary-box {
+    background: #f1f5f9;
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #1e293b;
+  }
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+  }
+  nav.toc strong { display: block; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+  nav.toc a {
+    display: inline-block;
+    margin: 4px 14px 4px 0;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  h3 { margin: 18px 0 10px; font-size: 17px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 640px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: #f8fafc; font-weight: 600; color: #334155; }
+  tr:last-child td { border-bottom: none; }
+  .diagram-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: #ffffff;
+    margin: 14px 0;
+  }
+  .caption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .formula-box {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .mini-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #f8fafc;
+  }
+  .mini-card h4 { margin: 0 0 6px; font-size: 15px; }
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .container { padding: 0; max-width: 100%; }
+    section, header, nav.toc { border: 1px solid #cbd5e1; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>旅游规划 Personal Agent（Web 端）短期资金规划</h1>
+    <div class="meta">
+      <span><span class="badge b-confirmed">已确认</span> 开发模式：AI 协同全栈开发（单人主导 + AI Agent）</span>
+      <span><span class="badge b-pending">文档状态：待评审</span></span>
+      <span>规划周期：短期 1–3 个月</span>
+    </div>
+    <div class="summary-box">
+      本规划基于《旅游规划-agent-需求文档.html》（<code>REQ-001</code>–<code>REQ-032</code>）与《技术方案》（<code>DES-001</code>–<code>DES-014</code>），面向 <strong>AI 协同全栈开发</strong> 模式制定。核心目标是消除外部人力与重型基础设施开销，将短期现金支出集中于 <strong>AI 研发工具订阅、运行时模型/记忆/检索 API 额度、轻量云托管</strong> 与 <strong>15%–20% 风险预备金</strong>。
+    </div>
+  </header>
+
+  <nav class="toc">
+    <strong>目录导航</strong>
+    <a href="#s1">1. 模式特征与边界</a>
+    <a href="#s2">2. 三阶段投入节奏</a>
+    <a href="#s3">3. 成本结构与控费杠杆</a>
+    <a href="#s4">4. 四项立项资金开关</a>
+    <a href="#s5">5. 月度预算公式与填报表</a>
+  </nav>
+
+  <section id="s1">
+    <h2>1. AI 协同全栈开发模式下的资金结构与边界</h2>
+    <ul>
+      <li><span class="badge b-confirmed">已确认</span> <strong>零外部开发人力现金支出</strong>：由单人全栈主导，借助已安装的 <code>OnePersonTeamSKILLs</code> 与 AI 编程工具完成需求、设计、编码与测试，人力成本转化为个人时间与 AI 工具订阅费。</li>
+      <li><span class="badge b-confirmed">已确认</span> <strong>不自建平行画像服务</strong>：长期记忆与画像交由太忆空间 MCP 承担（<code>REQ-003</code>），平台侧仅存行程版本、会话与记忆引用 ID（<code>memory_refs</code>），显著减少后端研发量与存储费用。</li>
+      <li><span class="badge b-suggest">建议</span> <strong>严守不碰交易边界</strong>：本期只输出规划方案与官方链接，不接入真实出票与支付收单，避免引入第三方交易接口费与支付合规支出。</li>
+      <li><span class="badge b-pending">待确认</span> <strong>参数透明声明</strong>：模型单价、太忆空间计费口径与内测用户规模尚未提供，本文不编造未核实报价，待填项均标为 <code>[待确认]</code>。</li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 920 230" width="100%" height="auto" role="img" aria-label="AI协同全栈开发短期资金流向与控费结构图">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+        </defs>
+        <rect x="10" y="20" width="190" height="185" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="105" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">开发模式底座（已确认）</text>
+        <text x="105" y="78" text-anchor="middle" font-size="13" fill="#0f172a">单人全栈 + AI Agent</text>
+        <text x="105" y="104" text-anchor="middle" font-size="12" fill="#475569">• 无外包/团队薪资支出</text>
+        <text x="105" y="128" text-anchor="middle" font-size="12" fill="#475569">• 模块化单体架构</text>
+        <text x="105" y="152" text-anchor="middle" font-size="12" fill="#475569">• 复用太忆空间 MCP</text>
+        <text x="105" y="176" text-anchor="middle" font-size="12" fill="#475569">• 本期不碰交易收单</text>
+
+        <line x1="200" y1="75" x2="250" y2="55" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="200" y1="112" x2="250" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="200" y1="150" x2="250" y2="172" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="255" y="16" width="290" height="60" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+        <text x="272" y="41" font-size="13" font-weight="700" fill="#1d4ed8">固定支出：AI 工具 + 轻量云资源</text>
+        <text x="272" y="61" font-size="12" fill="#334155">1 席位 AI 编程订阅 + 轻量云/Serverless + 域名</text>
+
+        <rect x="255" y="84" width="290" height="60" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+        <text x="272" y="109" font-size="13" font-weight="700" fill="#92400e">可变支出：LLM + TiMem + 搜索 API</text>
+        <text x="272" y="129" font-size="12" fill="#334155">随内测用户数与规划会话次数线性/阶梯增长</text>
+
+        <rect x="255" y="152" width="290" height="54" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+        <text x="272" y="175" font-size="13" font-weight="700" fill="#b91c1c">风险缓冲：15%–20% 预备金</text>
+        <text x="272" y="194" font-size="12" fill="#334155">覆盖模型限流切换、测试超额与合规补充评估</text>
+
+        <line x1="545" y1="114" x2="595" y2="114" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="600" y="20" width="305" height="185" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+        <text x="752" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">技术控费硬开关（DES-002/003/009）</text>
+        <text x="620" y="80" font-size="12" fill="#1e293b">1. 纯事实问题跳过记忆召回（REQ-019）</text>
+        <text x="620" y="106" font-size="12" fill="#1e293b">2. 简单/压缩任务分流至轻量模型（DES-002）</text>
+        <text x="620" y="132" font-size="12" fill="#1e293b">3. 单轮工具步数与成本上限熔断（DES-003）</text>
+        <text x="620" y="158" font-size="12" fill="#1e293b">4. 通用目的地攻略短期缓存（DES-004）</text>
+        <text x="620" y="184" font-size="12" fill="#1e293b">5. 仅四类有效内容触发写入（REQ-020）</text>
+      </svg>
+      <div class="caption">图 1：AI 协同全栈开发模式下的短期资金构成与技术控费机制映射（状态：建议）。</div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. 短期三阶段投入节奏（1–3 个月）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>建议周期</th>
+            <th>交付目标与对应设计（DES）</th>
+            <th>资金投入策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>阶段 1：底座与闭环 MVP</strong></td>
+            <td>第 1–4 周</td>
+            <td>Web 工作台、模型路由、步数熔断、权限网关、太忆空间 MCP 接入与基础行程（<code>DES-001</code>–<code>DES-004</code>, <code>DES-006</code>–<code>DES-008</code>, <code>DES-012</code>）</td>
+            <td>仅付 AI 工具订阅 + 按量付费测试 API；本地开发调试，不采购生产云主机。</td>
+          </tr>
+          <tr>
+            <td><strong>阶段 2：记忆精调与安全加固</strong></td>
+            <td>第 5–8 周</td>
+            <td>分级召回、写入过滤与冲突更新、画像面板、防注入与用户隔离（<code>DES-005</code>, <code>DES-009</code>–<code>DES-011</code>, <code>DES-014</code>）</td>
+            <td>集中调优 Recall Gating、长会话压缩与单轮成本上限，压低单次会话开销。</td>
+          </tr>
+          <tr>
+            <td><strong>阶段 3：单目的地小流量试运行</strong></td>
+            <td>第 9–12 周</td>
+            <td>冷启动引导、数据导出注销、故障注入测试与灰度开关（<code>DES-013</code> + 全量验证）</td>
+            <td>按种子用户数开启轻量云托管与数据库，开启单用户/单日硬性配额熔断。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. 成本科目拆解（AI 协同全栈口径）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>成本科目</th>
+            <th>对应需求 / 设计</th>
+            <th>性质</th>
+            <th>控费手段</th>
+            <th>待确认核算项</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. AI 协同开发工具</strong></td>
+            <td>全栈研发与测试全流程</td>
+            <td>固定月费</td>
+            <td>复用 <code>OnePersonTeamSKILLs</code> 流水线减少返工</td>
+            <td>个人 AI IDE / Agent 订阅套餐与超额单价</td>
+          </tr>
+          <tr>
+            <td><strong>2. LLM 运行时 API</strong></td>
+            <td><code>REQ-004</code>–<code>006</code>, <code>009</code>（<code>DES-002</code>/<code>003</code>）</td>
+            <td>可变（按 Token）</td>
+            <td>轻量/主力模型路由 + 步数成本熔断 + 会话压缩</td>
+            <td>主力/轻量模型单价、单次规划平均 Token</td>
+          </tr>
+          <tr>
+            <td><strong>3. 太忆空间（TiMem）</strong></td>
+            <td><code>REQ-003</code>, <code>016</code>–<code>021</code>（<code>DES-008</code>–<code>010</code>）</td>
+            <td>可变（<code>[待确认]</code>）</td>
+            <td>L1–L5 整合多 25%–30% 调用；靠 <code>REQ-019</code>/<code>020</code> 门控降频</td>
+            <td>写入/整合/检索计费口径；平台垫付 vs BYOK</td>
+          </tr>
+          <tr>
+            <td><strong>4. 联网检索 API</strong></td>
+            <td><code>REQ-010</code>, <code>011</code>（<code>DES-004</code>）</td>
+            <td>可变（按次）</td>
+            <td>目的地通用攻略短期缓存 + 单轮次数上限</td>
+            <td>搜索 API 供应商与千次查询单价</td>
+          </tr>
+          <tr>
+            <td><strong>5. 轻量云基础设施</strong></td>
+            <td><code>REQ-001</code>, <code>028</code>, <code>032</code></td>
+            <td>固定月费</td>
+            <td>单体架构 + 仅存结构化行程与引用指针，低配起步</td>
+            <td>轻量云主机/Serverless、托管 DB、存储与域名</td>
+          </tr>
+          <tr>
+            <td><strong>6. 预备金与合规</strong></td>
+            <td><code>REQ-012</code>, <code>031</code></td>
+            <td>风险缓冲</td>
+            <td>按总预算预留 15%–20%</td>
+            <td>公测前跨境/DPA 合规评估费用（若适用）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. 立项前必须拍板的 4 个资金开关</h2>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>开关 1：太忆空间凭证归属 <span class="badge b-pending">待确认</span></h4>
+        <p><strong>用户自带 Key（BYOK）</strong> 可使平台短期第三方记忆支出趋近于零；<strong>平台统一买单</strong> 体验更连贯，但必须设置单用户每日写入/召回上限。</p>
+      </div>
+      <div class="mini-card">
+        <h4>开关 2：记忆写入与注入上限 <span class="badge b-pending">待确认</span></h4>
+        <p>采用「四类内容筛选 + 同屏确认」并限制注入预算（论文实测均值约 <code>511.25 tokens/次</code>），防止上下文膨胀推高模型费用。</p>
+      </div>
+      <div class="mini-card">
+        <h4>开关 3：保持不碰交易边界 <span class="badge b-suggest">建议</span></h4>
+        <p>本期只提供方案与官方链接，不接入实时比价与支付收单，省去第三方交易接口与高敏合规成本。</p>
+      </div>
+      <div class="mini-card">
+        <h4>开关 4：模型路由与熔断阈值 <span class="badge b-suggest">建议</span></h4>
+        <p>在阶段 1 原型跑通后实测单轮 Token 消耗，为 <code>DES-003</code> 设定明确的步数上限与单轮成本熔断值。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. 月度预算核算公式与填报工作表</h2>
+    <div class="formula-box">
+月度总资金需求 = C_AI研发工具 + C_轻量云基础 + N_活跃用户 × S_月均规划会话 × (C_LLM + C_TiMem + C_Search) + 预备金(15%–20%)
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>预算科目</th>
+            <th>规格与用途</th>
+            <th>预估用量</th>
+            <th>单价（待确认）</th>
+            <th>月度小计（元）</th>
+            <th>控费措施</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI 协同开发工具</td>
+            <td>AI IDE / Coding Agent 订阅</td>
+            <td>1 席位</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td>个人开发者 1 席位</td>
+          </tr>
+          <tr>
+            <td>轻量云托管 + 数据库</td>
+            <td>模块化单体 + 托管 DB</td>
+            <td>1 套</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td>阶段 1–2 本地调试省去此项</td>
+          </tr>
+          <tr>
+            <td>域名与对象存储</td>
+            <td>域名 + 附件存储（<code>REQ-013</code>）</td>
+            <td>1 份</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td>限制单附件大小与保留期</td>
+          </tr>
+          <tr>
+            <td>主力 LLM 运行时 API</td>
+            <td>复杂行程规划推理（<code>DES-002</code>）</td>
+            <td><code>[待填]</code> 万 tokens</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td><code>DES-003</code> 步数与成本熔断</td>
+          </tr>
+          <tr>
+            <td>轻量 LLM 运行时 API</td>
+            <td>路由、摘要压缩、简单问答</td>
+            <td><code>[待填]</code> 万 tokens</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td>分流高频非规划请求</td>
+          </tr>
+          <tr>
+            <td>太忆空间（TiMem MCP）</td>
+            <td>写入 / 整合 / 召回额度</td>
+            <td><code>[待填]</code> 次/月</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td>若 BYOK 则仅计测试额度</td>
+          </tr>
+          <tr>
+            <td>联网检索 API</td>
+            <td><code>REQ-010</code> 搜索与网页读取</td>
+            <td><code>[待填]</code> 次/月</td>
+            <td><code>[待填]</code></td>
+            <td><code>[待填]</code></td>
+            <td>通用目的地信息短期缓存</td>
+          </tr>
+          <tr>
+            <td>不可预见预备金</td>
+            <td>上述合计 × 15%–20%</td>
+            <td>—</td>
+            <td>—</td>
+            <td><code>[待填]</code></td>
+            <td>应对测试波动与备用模型切换</td>
+          </tr>
+          <tr>
+            <td><strong>月度预算合计</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><strong><code>[待填]</code></strong></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

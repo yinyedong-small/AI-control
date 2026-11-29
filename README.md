@@ -1,2 +1,1 @@
-# AI-control
-super agent
+# Travel Planning Agent

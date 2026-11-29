@@ -1,0 +1,2220 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="个性化旅游攻略智能体市场调研报告，包含市场数据、AI旅游行为、用户痛点、50项去重需求、竞争格局与验证方案。">
+  <title>个性化旅游攻略智能体市场调研报告</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f1ec;
+      --paper: #fbfaf7;
+      --paper-strong: #ffffff;
+      --ink: #172334;
+      --muted: #5d6877;
+      --faint: #8a939e;
+      --line: #dfe2e3;
+      --line-strong: #c8ced2;
+      --navy: #173657;
+      --navy-soft: #e7eef4;
+      --teal: #397274;
+      --teal-soft: #e5efef;
+      --gold: #b18445;
+      --gold-soft: #f4ecdf;
+      --red: #9a4b42;
+      --red-soft: #f4e7e4;
+      --shadow: 0 18px 55px rgba(20, 35, 50, 0.08);
+      --radius: 18px;
+      --max: 1380px;
+      --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f151c;
+      --paper: #151d27;
+      --paper-strong: #1a2430;
+      --ink: #edf1f3;
+      --muted: #aab4bf;
+      --faint: #7f8b97;
+      --line: #2c3743;
+      --line-strong: #3a4856;
+      --navy: #a9c7e4;
+      --navy-soft: #1c2e42;
+      --teal: #84c2bd;
+      --teal-soft: #183533;
+      --gold: #d2aa6a;
+      --gold-soft: #3a2e20;
+      --red: #df9f96;
+      --red-soft: #3b2524;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--teal) 7%, transparent), transparent 34rem),
+        var(--bg);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--gold) 60%, transparent);
+      outline-offset: 3px;
+    }
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      background: transparent;
+      z-index: 100;
+    }
+
+    .progress__bar {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar__inner {
+      width: min(calc(100% - 40px), var(--max));
+      min-height: 62px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, var(--teal), var(--gold), var(--navy), var(--teal));
+      box-shadow: inset 0 0 0 8px var(--bg);
+      flex: 0 0 auto;
+    }
+
+    .brand__text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .topbar__spacer {
+      flex: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool {
+      min-height: 38px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .tool:hover {
+      border-color: var(--line-strong);
+      background: var(--paper-strong);
+    }
+
+    .tool--primary {
+      color: var(--paper);
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    html[data-theme="dark"] .tool--primary {
+      color: #10202e;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      width: min(calc(100% - 40px), var(--max));
+      margin: 28px auto 0;
+      min-height: 620px;
+      border-radius: 28px;
+      color: #f7f4ee;
+      background:
+        linear-gradient(135deg, rgba(13, 34, 58, 0.96), rgba(27, 70, 75, 0.92)),
+        #173657;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0 72%, rgba(255,255,255,0.04) 72% 72.2%, transparent 72.2%),
+        linear-gradient(0deg, transparent 0 64%, rgba(255,255,255,0.04) 64% 64.2%, transparent 64.2%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      right: -110px;
+      top: -140px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 48px rgba(255, 255, 255, 0.025),
+        0 0 0 96px rgba(255, 255, 255, 0.02);
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.62fr) minmax(280px, 0.78fr);
+      gap: 56px;
+      padding: 76px 76px 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #bed3d0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 790px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.6vw, 82px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+    }
+
+    .hero__subtitle {
+      max-width: 680px;
+      margin: 28px 0 0;
+      color: #d9e5e4;
+      font-size: clamp(17px, 1.6vw, 21px);
+      line-height: 1.7;
+    }
+
+    .hero__meta {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      color: #b7c9c9;
+      font-size: 13px;
+    }
+
+    .hero__thesis {
+      align-self: end;
+      padding: 26px 0 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero__thesis-label {
+      margin: 0 0 12px;
+      color: #d8bc8d;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .hero__thesis p {
+      margin: 0;
+      color: #f3f5f3;
+      font-size: 17px;
+      line-height: 1.72;
+    }
+
+    .metric-rail {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0 38px 38px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 20px 22px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .metric:last-child {
+      border-right: 0;
+    }
+
+    .metric__value {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(25px, 2.5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric__label {
+      margin: 4px 0 0;
+      color: #c4d3d2;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .layout {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 42px auto 90px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 92px;
+      max-height: calc(100vh - 116px);
+      overflow: auto;
+      padding: 24px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      box-shadow: 0 10px 35px rgba(20, 35, 50, 0.045);
+      scrollbar-width: thin;
+    }
+
+    .sidebar__title {
+      margin: 0 0 14px;
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .toc {
+      display: grid;
+      gap: 3px;
+    }
+
+    .toc a {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 6px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+      background: var(--navy-soft);
+    }
+
+    .toc a.is-active {
+      color: var(--ink);
+      background: var(--teal-soft);
+      font-weight: 700;
+    }
+
+    .toc__num {
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .section {
+      position: relative;
+      margin: 0 0 72px;
+      scroll-margin-top: 86px;
+    }
+
+    .section:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      top: -38px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .section__head {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 15px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .section__num {
+      padding-top: 9px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 42px);
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      margin: 34px 0 12px;
+      font-size: 21px;
+      letter-spacing: -0.015em;
+    }
+
+    h4 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .lead {
+      color: var(--ink);
+      font-size: 19px;
+      line-height: 1.85;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .source-tag {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: var(--teal);
+      background: var(--teal-soft);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.55;
+      vertical-align: 0.12em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .summary-table,
+    .data-table,
+    .requirement-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .summary-wrap,
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--paper);
+    }
+
+    table th {
+      padding: 11px 13px;
+      color: #ffffff;
+      background: var(--navy);
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    table td {
+      padding: 11px 13px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    table tbody tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--paper-strong) 55%, var(--paper));
+    }
+
+    table tbody tr:hover td {
+      background: var(--navy-soft);
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .figure {
+      margin: 28px 0;
+      padding: 25px 26px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .figure__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .figure__title {
+      margin: 0;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .figure__meta {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 13px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.9fr) minmax(180px, 2.4fr) 64px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bar-row__label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .bar-row__track {
+      position: relative;
+      overflow: hidden;
+      height: 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--line) 58%, transparent);
+    }
+
+    .bar-row__fill {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+      transform-origin: left;
+    }
+
+    .bar-row:nth-child(3n+2) .bar-row__fill {
+      background: var(--navy);
+    }
+
+    .bar-row:nth-child(3n) .bar-row__fill {
+      background: var(--gold);
+    }
+
+    .bar-row__value {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure__note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat {
+      padding: 21px 21px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 29px;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .callout {
+      margin: 26px 0;
+      padding: 22px 24px;
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .key-grid,
+    .process-grid,
+    .source-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .key-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 22px 0;
+    }
+
+    .key-item {
+      padding: 20px 21px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    .key-item__index {
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .key-item p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .quote {
+      margin: 20px 0;
+      padding: 16px 0 16px 24px;
+      border-left: 2px solid var(--teal);
+    }
+
+    .quote blockquote {
+      margin: 0;
+      color: var(--teal);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      color: var(--faint);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-style: normal;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--paper);
+      font-size: 12px;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 24px 0;
+    }
+
+    .process-step {
+      position: relative;
+      min-height: 142px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    .process-step::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -19px;
+      color: var(--faint);
+      transform: translateY(-50%);
+    }
+
+    .process-step:nth-child(4n)::after {
+      display: none;
+    }
+
+    .process-step__num {
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .process-step h4 {
+      margin-top: 9px;
+    }
+
+    .process-step p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .check-list {
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      margin: 0;
+      padding: 9px 0 9px 25px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .check-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .requirements {
+      margin-top: 24px;
+    }
+
+    .filter-bar {
+      position: sticky;
+      top: 74px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: end;
+      margin: 0 0 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--paper) 93%, transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .field {
+      display: grid;
+      gap: 3px;
+      min-width: 130px;
+    }
+
+    .field--grow {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .field input,
+    .field select {
+      min-height: 39px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--paper-strong);
+    }
+
+    .filter-count {
+      align-self: center;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .requirement-table {
+      font-size: 12px;
+    }
+
+    .requirement-table th {
+      position: static;
+    }
+
+    .requirement-table td {
+      padding: 9px 11px;
+      line-height: 1.45;
+    }
+
+    .requirement-table tr[hidden] {
+      display: none;
+    }
+
+    .code {
+      color: var(--teal);
+      font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .evidence {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .evidence--o {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .evidence--d {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .empty-result {
+      display: none;
+      padding: 30px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-result.is-visible {
+      display: block;
+    }
+
+    .source-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 24px;
+    }
+
+    .source {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--paper);
+    }
+
+    .source__code {
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .source h4 {
+      margin-top: 8px;
+    }
+
+    .source p {
+      margin: 7px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .source a {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding: 42px 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 1120px) {
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 60px 50px 34px;
+      }
+
+      .hero__thesis {
+        max-width: 720px;
+      }
+
+      .metric-rail {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric:nth-child(2) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-step:nth-child(2n)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar__inner {
+        width: min(calc(100% - 24px), var(--max));
+      }
+
+      .brand__text {
+        max-width: 170px;
+      }
+
+      .tool span {
+        display: none;
+      }
+
+      .hero,
+      .layout {
+        width: min(calc(100% - 24px), var(--max));
+      }
+
+      .hero {
+        min-height: 0;
+        margin-top: 12px;
+        border-radius: 20px;
+      }
+
+      .hero__grid {
+        padding: 46px 26px 30px;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 11vw, 58px);
+      }
+
+      .metric-rail {
+        margin: 0 18px 18px;
+      }
+
+      .layout {
+        display: block;
+        margin-top: 18px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+        margin-bottom: 32px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .sidebar__title,
+      .toc {
+        display: none;
+      }
+
+      .mobile-toc {
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--paper);
+      }
+
+      .mobile-toc summary {
+        padding: 13px 16px;
+        cursor: pointer;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .mobile-toc .toc {
+        display: grid;
+        padding: 0 9px 12px;
+      }
+
+      .section {
+        margin-bottom: 58px;
+      }
+
+      .stat-grid,
+      .source-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-bar {
+        top: 66px;
+      }
+
+      .requirement-table th {
+        position: static;
+      }
+
+      .filter-count {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    @media (min-width: 821px) {
+      .mobile-toc {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        font-size: 15px;
+      }
+
+      .metric-rail {
+        grid-template-columns: 1fr;
+      }
+
+      .metric,
+      .metric:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .metric:last-child {
+        border-bottom: 0;
+      }
+
+      .section__head {
+        grid-template-columns: 46px minmax(0, 1fr);
+      }
+
+      .key-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step::after,
+      .process-step:nth-child(2n)::after {
+        display: none;
+      }
+
+      .figure {
+        padding: 18px 15px 15px;
+      }
+
+      .figure__head {
+        display: block;
+      }
+
+      .figure__meta {
+        margin-top: 4px;
+        text-align: left;
+      }
+
+      .bar-row {
+        grid-template-columns: minmax(105px, 1.2fr) minmax(110px, 1.8fr) 50px;
+        gap: 8px;
+      }
+
+      .bar-row__label {
+        font-size: 11px;
+      }
+
+      .summary-table,
+      .data-table,
+      .requirement-table {
+        min-width: 690px;
+      }
+
+      .figure .summary-wrap,
+      .figure .table-wrap {
+        border: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 13mm 16mm;
+      }
+
+      body {
+        color: #111;
+        background: #fff;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+
+      .progress,
+      .topbar,
+      .sidebar,
+      .filter-bar,
+      .hero__meta,
+      .tool,
+      .footer {
+        display: none !important;
+      }
+
+      .hero {
+        width: 100%;
+        min-height: 0;
+        margin: 0 0 10mm;
+        border-radius: 0;
+        color: #111;
+        background: #fff;
+        box-shadow: none;
+      }
+
+      .hero::before,
+      .hero::after {
+        display: none;
+      }
+
+      .hero__grid {
+        display: block;
+        padding: 0;
+      }
+
+      .eyebrow,
+      .hero__subtitle,
+      .hero__thesis p,
+      .hero__thesis-label {
+        color: #333;
+      }
+
+      .hero h1 {
+        margin-top: 8mm;
+        font-size: 32pt;
+      }
+
+      .hero__thesis {
+        margin-top: 8mm;
+        padding-top: 4mm;
+        border-top: 1px solid #bbb;
+      }
+
+      .metric-rail {
+        display: grid;
+        margin: 8mm 0 0;
+        border: 1px solid #bbb;
+        background: #fff;
+      }
+
+      .metric {
+        padding: 4mm;
+        border-color: #ddd;
+      }
+
+      .metric__value,
+      .metric__label {
+        color: #111;
+      }
+
+      .layout {
+        display: block;
+        width: 100%;
+        margin: 0;
+      }
+
+      .section {
+        margin-bottom: 10mm;
+        break-inside: auto;
+      }
+
+      .section:not(:first-child)::before {
+        display: none;
+      }
+
+      .section__head {
+        break-after: avoid;
+      }
+
+      h2 {
+        font-size: 22pt;
+      }
+
+      h3 {
+        break-after: avoid;
+        font-size: 13pt;
+      }
+
+      .figure,
+      .key-item,
+      .stat,
+      .source,
+      .process-step {
+        break-inside: avoid;
+        border: 1px solid #ccc;
+        background: #fff;
+      }
+
+      .summary-wrap,
+      .table-wrap {
+        overflow: visible;
+        border: 0;
+      }
+
+      .summary-table,
+      .data-table,
+      .requirement-table {
+        min-width: 0;
+        font-size: 8pt;
+      }
+
+      table th {
+        color: #fff;
+        background: #173657 !important;
+        print-color-adjust: exact;
+      }
+
+      .requirement-table tr[hidden] {
+        display: table-row;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress-bar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="回到报告顶部">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">个性化旅游攻略智能体 · 市场调研</span>
+      </a>
+      <div class="topbar__spacer"></div>
+      <div class="toolbar" aria-label="报告工具">
+        <button class="tool" id="theme-toggle" type="button" aria-label="切换深浅色主题">◐ <span>主题</span></button>
+        <button class="tool tool--primary" id="print-button" type="button">打印 / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="top"></div>
+  <section class="hero" aria-labelledby="report-title">
+    <div class="hero__grid">
+      <div>
+        <p class="eyebrow">Market Research / 2026</p>
+        <h1 id="report-title">个性化旅游攻略智能体<br>市场调研报告</h1>
+        <p class="hero__subtitle">基于持续需求画像推断的产品机会与验证方案</p>
+        <div class="hero__meta">
+          <span>中国个性化旅游规划与 AI 旅游应用</span>
+          <span>数据核验至 2026-11-29</span>
+          <span>二手研究与公开资料</span>
+        </div>
+      </div>
+      <div class="hero__thesis">
+        <p class="hero__thesis-label">核心判断</p>
+        <p>用户已经接受 AI 做旅游信息筛选，但对预订与执行仍保持谨慎。项目的差异应来自可解释的持续画像、实时校验和易修改的攻略，而不是再生成一份更长的模板。</p>
+      </div>
+    </div>
+    <div class="metric-rail" aria-label="关键市场指标">
+      <div class="metric">
+        <p class="metric__value">65.2 亿</p>
+        <p class="metric__label">2025 年国内出游人次</p>
+      </div>
+      <div class="metric">
+        <p class="metric__value">6.3003 万亿元</p>
+        <p class="metric__label">2025 年国内游客总花费</p>
+      </div>
+      <div class="metric">
+        <p class="metric__value">5.15 亿</p>
+        <p class="metric__label">在线旅行预订用户</p>
+      </div>
+      <div class="metric">
+        <p class="metric__value">84.6%</p>
+        <p class="metric__label">曾用对话式 AI 搜索旅游信息</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="报告目录">
+      <p class="sidebar__title">CONTENTS</p>
+      <nav class="toc" id="desktop-toc">
+        <a href="#conclusion"><span class="toc__num">01</span><span>核心结论</span></a>
+        <a href="#method"><span class="toc__num">02</span><span>调研范围与方法</span></a>
+        <a href="#market"><span class="toc__num">03</span><span>市场基础</span></a>
+        <a href="#behavior"><span class="toc__num">04</span><span>AI 旅游行为</span></a>
+        <a href="#needs"><span class="toc__num">05</span><span>需求与痛点</span></a>
+        <a href="#competition"><span class="toc__num">06</span><span>竞争格局</span></a>
+        <a href="#opportunity"><span class="toc__num">07</span><span>产品机会</span></a>
+        <a href="#segments"><span class="toc__num">08</span><span>目标用户</span></a>
+        <a href="#persona"><span class="toc__num">09</span><span>个人画像系统</span></a>
+        <a href="#workflow"><span class="toc__num">10</span><span>推荐流程</span></a>
+        <a href="#mvp"><span class="toc__num">11</span><span>MVP 范围</span></a>
+        <a href="#requirements"><span class="toc__num">12</span><span>需求去重编码</span></a>
+        <a href="#validation"><span class="toc__num">13</span><span>一手调研方案</span></a>
+        <a href="#risks"><span class="toc__num">14</span><span>风险与结论</span></a>
+        <a href="#sources"><span class="toc__num">15</span><span>来源与核验记录</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <details class="mobile-toc">
+        <summary>打开报告目录</summary>
+        <nav class="toc" id="mobile-toc">
+          <a href="#conclusion"><span class="toc__num">01</span><span>核心结论</span></a>
+          <a href="#method"><span class="toc__num">02</span><span>调研范围与方法</span></a>
+          <a href="#market"><span class="toc__num">03</span><span>市场基础</span></a>
+          <a href="#behavior"><span class="toc__num">04</span><span>AI 旅游行为</span></a>
+          <a href="#needs"><span class="toc__num">05</span><span>需求与痛点</span></a>
+          <a href="#competition"><span class="toc__num">06</span><span>竞争格局</span></a>
+          <a href="#opportunity"><span class="toc__num">07</span><span>产品机会</span></a>
+          <a href="#segments"><span class="toc__num">08</span><span>目标用户</span></a>
+          <a href="#persona"><span class="toc__num">09</span><span>个人画像系统</span></a>
+          <a href="#workflow"><span class="toc__num">10</span><span>推荐流程</span></a>
+          <a href="#mvp"><span class="toc__num">11</span><span>MVP 范围</span></a>
+          <a href="#requirements"><span class="toc__num">12</span><span>需求去重编码</span></a>
+          <a href="#validation"><span class="toc__num">13</span><span>一手调研方案</span></a>
+          <a href="#risks"><span class="toc__num">14</span><span>风险与结论</span></a>
+          <a href="#sources"><span class="toc__num">15</span><span>来源与核验记录</span></a>
+        </nav>
+      </details>
+
+      <section class="section reveal" id="conclusion">
+        <div class="section__head">
+          <span class="section__num">01</span>
+          <div>
+            <h2>核心结论</h2>
+          </div>
+        </div>
+        <p class="lead">个性化旅游攻略智能体有真实的市场切入点，但价值不应只落在“再生成一份攻略”。公开数据已经证明，AI 在旅游信息搜索和灵感整理环节有较高使用率；真正稀缺的是对用户情境的持续理解、对实时信息的核验，以及在推荐与交易之间建立可解释的信任。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr><th>判断</th><th>关键证据</th><th>来源</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="nowrap">市场规模</td><td>2025 年国内出游 65.2 亿人次，出游总花费 6.3003 万亿元；在线旅行预订用户 5.15 亿人。</td><td><a class="source-tag" href="#source-s1">S1</a> <a class="source-tag" href="#source-s2">S2</a></td></tr>
+              <tr><td class="nowrap">需求变化</td><td>体验与个人偏好已成为出行决策核心；深度沉浸型和松弛疗愈型旅行风格合计占样本 40% 以上。</td><td><a class="source-tag" href="#source-s5">S5</a></td></tr>
+              <tr><td class="nowrap">AI 使用</td><td>84.6% 曾用对话式 AI 搜索具体旅游信息，但只有 6.6% 仅做大范围行程规划。</td><td><a class="source-tag" href="#source-s3">S3</a></td></tr>
+              <tr><td class="nowrap">信任断点</td><td>70.2% 拿到酒店或航班信息后会回到 OTA 或官方 App 核实；仅 0.9% 把 AI 作为计划预订渠道。</td><td><a class="source-tag" href="#source-s3">S3</a></td></tr>
+              <tr><td class="nowrap">竞争空位</td><td>通用 AI 占据用户心智，OTA 系 AI 认知度仍低，专门旅游垂类产品提及率约 1.0%。</td><td><a class="source-tag" href="#source-s3">S3</a></td></tr>
+              <tr><td class="nowrap">产品建议</td><td>先做“会记住、会追问、给依据、可修改”的攻略智能体，再逐步接入实时库存与预订交接。</td><td>本研究判断</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>建议的产品定位</h3>
+        <p>面向高频短途游、家庭多代同行和对体验质量敏感的中青年旅行者，提供一个能够从历次需求中归纳偏好、在每次生成前确认关键约束、在攻略中标注信息时点与来源、允许分段修改的旅游规划助手。用户偏好记忆应当可见、可改、可清除，而不是隐藏推断。</p>
+
+        <h3>值得先验证的三个假设</h3>
+        <ul class="check-list">
+          <li>用户是否愿意明确同意系统记住旅行风格、同行结构、步行动力和饮食限制等偏好。</li>
+          <li>当攻略给出真实评价摘要、信息时间戳与推荐理由时，用户是否减少重复核查并提高采纳率。</li>
+          <li>在真实行程场景中，用户更愿意为“少走回头路、儿童和老人适配、预算可控”付费，还是为“景点数量更多”付费。</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" id="method">
+        <div class="section__head">
+          <span class="section__num">02</span>
+          <div><h2>调研范围与方法</h2></div>
+        </div>
+        <p>本报告聚焦中国休闲旅游用户行前规划与行中调整，并以 AI 旅游应用的主要公开研究作为需求证据。宏观规模采用国家统计口径；用户行为采用全国配额抽样的公开研究；全球调查用于补充人群差异和包容性需求。竞争部分只核对产品公开能力，不把厂商宣传当作实际效果。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>层级</th><th>使用内容</th><th>主要来源</th><th>编号</th></tr></thead>
+            <tbody>
+              <tr><td>宏观事实</td><td>国内旅游人次、花费、互联网与在线旅行预订用户规模</td><td>国家统计局、CNNIC</td><td>S1，S2</td></tr>
+              <tr><td>用户行为</td><td>AI 使用环节、信息搜索、预订复核、信息来源信任</td><td>环球旅讯研究院 2026 年下半年休闲旅游调研</td><td>S3</td></tr>
+              <tr><td>需求趋势</td><td>旅行风格、目的地决策、体验与预算</td><td>环球旅讯研究院 2025—2026 消费趋势调研</td><td>S5</td></tr>
+              <tr><td>行业供给</td><td>产品同质化、个性化设计与在线旅行 AI 应用</td><td>中国旅游研究院</td><td>S7</td></tr>
+              <tr><td>全球补充</td><td>不同旅行者群体的个性化与包容性需求</td><td>Booking.com 全球调查</td><td>S6</td></tr>
+              <tr><td>政策与竞争</td><td>AI+文旅试点方向、头部平台公开能力</td><td>文化和旅游部、携程、飞猪公开资料</td><td>S8—S10</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>样本口径与去重原则</h3>
+        <div class="key-grid">
+          <div class="key-item"><span class="key-item__index">SAMPLE / 01</span><p>不把不同研究报告的样本相加为一个“总样本”。不同时间、题目和人群口径不能合并。</p></div>
+          <div class="key-item"><span class="key-item__index">SAMPLE / 02</span><p>核心样本包括 3,000 名最新休闲游客、3,000 名消费趋势受访者、6,087 名 2026 年上半年 AI 旅游调查参与者，以及 27,713 名全球受访者。</p></div>
+          <div class="key-item"><span class="key-item__index">DEDUPE / 01</span><p>需求条目按“触发情境 + 用户目标 + 产品动作”去重。同一需求即使多次出现，也只保留一个编码。</p></div>
+          <div class="key-item"><span class="key-item__index">DEDUPE / 02</span><p>用户原声用于解释具体痛点，其出现次数不作为发生率。发生率只引用报告给出的百分比或样本量。</p></div>
+        </div>
+
+        <div class="callout">
+          <p>公开报告的样本来自在线问卷或指定旅行者，不能直接代表全部人口。84.6%、70.2% 和 0.9% 来自不同题项，不能拼成严格漏斗；产品机会判断仍需本项目的一手研究验证。</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="market">
+        <div class="section__head">
+          <span class="section__num">03</span>
+          <div><h2>市场基础</h2></div>
+        </div>
+        <p class="lead">旅游市场已经具备足够的线上触达基础。国家统计局数据显示，2025 年国内出游 65.2 亿人次，同比增长 16.2%；国内游客出游总花费 6.3003 万亿元，同比增长 9.5%。</p>
+
+        <div class="stat-grid">
+          <div class="stat"><strong>50.0 亿</strong><span>2025 年城镇居民国内出游人次</span></div>
+          <div class="stat"><strong>15.3 亿</strong><span>2025 年农村居民国内出游人次</span></div>
+          <div class="stat"><strong>45.8%</strong><span>在线旅行预订用户占网民整体比例</span></div>
+        </div>
+
+        <p>截至 2025 年末，中国网民规模达到 11.25 亿人；在线旅行预订用户为 5.15 亿人。这意味着旅游规划的数字化入口已经覆盖庞大用户群，但仍有超过一半网民没有形成在线旅行预订习惯，产品不宜假设所有游客都会使用复杂 AI 工具。</p>
+
+        <h3>增量空间来自体验分层</h3>
+        <p>2025—2026 中国旅游消费趋势调研（n=3,000）显示，国庆目的地决策中，“偏好的景点或目的地类型”占 56.00%，“核心体验诉求”占 49.63%，“有意避开人流密集区”占 29.40%。旅行风格中，松弛疗愈型占 21.33%，深度沉浸型占 19.73%，传统打卡集邮型仅占 11.43%。</p>
+
+        <div class="figure">
+          <div class="figure__head">
+            <p class="figure__title">目的地选择由体验与偏好驱动</p>
+            <span class="figure__meta">2025—2026 中国旅游消费趋势调研 · n=3,000</span>
+          </div>
+          <div class="bar-chart" role="img" aria-label="目的地选择因素与旅行风格比例条形图">
+            <div class="bar-row"><span class="bar-row__label">偏好的景点或目的地类型</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:56%"></span></span><span class="bar-row__value">56.00%</span></div>
+            <div class="bar-row"><span class="bar-row__label">核心体验诉求</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:49.63%"></span></span><span class="bar-row__value">49.63%</span></div>
+            <div class="bar-row"><span class="bar-row__label">有意避开人流密集区</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:29.40%"></span></span><span class="bar-row__value">29.40%</span></div>
+            <div class="bar-row"><span class="bar-row__label">松弛疗愈型旅行风格</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:21.33%"></span></span><span class="bar-row__value">21.33%</span></div>
+            <div class="bar-row"><span class="bar-row__label">深度沉浸型旅行风格</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:19.73%"></span></span><span class="bar-row__value">19.73%</span></div>
+            <div class="bar-row"><span class="bar-row__label">传统打卡集邮型</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:11.43%"></span></span><span class="bar-row__value">11.43%</span></div>
+          </div>
+          <p class="figure__note">来源：S5。旅行风格仅展示报告明确列出的前三类，不代表全部类别之和为 100%。</p>
+        </div>
+
+        <p>2026 年省内周边游计划比例为 90%，其中计划 4 次以上者占 35.80%。短途高频计划会提高偏好复用的价值：如果系统能记住某位用户不喜欢排队、偏好清淡饮食或经常带婴儿车，这些约束可以在下一次规划中直接转化为候选筛选条件。</p>
+      </section>
+
+      <section class="section reveal" id="behavior">
+        <div class="section__head">
+          <span class="section__num">04</span>
+          <div><h2>AI 旅游行为</h2></div>
+        </div>
+        <p class="lead">2026 年 8 月 25 日至 9 月 3 日，环球旅讯研究院面向全国各线级城市消费者进行配额抽样，获得 3,000 份休闲旅游有效问卷。84.6% 的受访者曾用对话式 AI 搜索至少一个具体旅游信息类目。</p>
+
+        <div class="figure">
+          <div class="figure__head">
+            <p class="figure__title">AI 已进入信息搜索，交易信任仍未建立</p>
+            <span class="figure__meta">2026 年下半年休闲旅游调研 · n=3,000</span>
+          </div>
+          <div class="bar-chart" role="img" aria-label="AI旅游使用与信任行为比例条形图">
+            <div class="bar-row"><span class="bar-row__label">曾用对话式 AI 搜索旅游信息</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:84.6%"></span></span><span class="bar-row__value">84.6%</span></div>
+            <div class="bar-row"><span class="bar-row__label">拿到结果后回 OTA 或官方 App 核实</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:70.2%"></span></span><span class="bar-row__value">70.2%</span></div>
+            <div class="bar-row"><span class="bar-row__label">认为真实用户分享最可靠</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:38.8%"></span></span><span class="bar-row__value">38.8%</span></div>
+            <div class="bar-row"><span class="bar-row__label">信任熟人亲身体验推荐</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:22.6%"></span></span><span class="bar-row__value">22.6%</span></div>
+            <div class="bar-row"><span class="bar-row__label">高度信任并直接点击 AI 预订</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:14.2%"></span></span><span class="bar-row__value">14.2%</span></div>
+            <div class="bar-row"><span class="bar-row__label">认为算法推荐内容可靠</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:4.3%"></span></span><span class="bar-row__value">4.3%</span></div>
+            <div class="bar-row"><span class="bar-row__label">把 AI 工具作为计划预订渠道</span><span class="bar-row__track"><span class="bar-row__fill" style="--value:0.9%"></span></span><span class="bar-row__value">0.9%</span></div>
+          </div>
+          <p class="figure__note">各指标来自不同题项，分母并非完全一致，只用于展示行为差异，不能合并计算为转化率。来源：S3。</p>
+        </div>
+
+        <h3>AI 搜索更偏向具体问题</h3>
+        <p>当地美食或餐厅提及率 50.7%，具体酒店 47.2%，目的地门票 44.9%，具体航班 28.1%，签证 21.7%。只有 6.6% 的受访者仅做大范围行程规划，8.8% 从未搜索过上述具体信息。用户更常把 AI 用于解决明确问题，而不是直接接受一份笼统攻略。</p>
+
+        <div class="stat-grid">
+          <div class="stat"><strong>50.7%</strong><span>用 AI 搜索当地美食或餐厅</span></div>
+          <div class="stat"><strong>47.2%</strong><span>用 AI 搜索具体酒店</span></div>
+          <div class="stat"><strong>44.9%</strong><span>用 AI 搜索目的地门票</span></div>
+        </div>
+
+        <h3>AI 有帮助，但没有获得交易信任</h3>
+        <p>在 AI 给出具体酒店或航班后，70.2% 会记下名称再回 OTA 或官方 App 重新核实；14.2% 直接点击 AI 提供的预订链接；9.2% 需要看实拍图或最新评论；6.4% 完全不信。计划预订机票、酒店或门票时，OTA 综合平台占 44.5%，官方渠道占 23.0%，AI 工具仅占 0.9%。</p>
+
+        <div class="callout">
+          <p>38.8% 的受访者认为“用户真实分享”最可靠，22.6% 信任“熟人亲身体验推荐”，认为算法推荐内容可靠的仅 4.3%。推荐必须能够追溯到用户评价、官方信息或熟人经验，并说明为什么适合当前用户。</p>
+        </div>
+
+        <h3>通用 AI 领先，垂直产品尚未建立心智</h3>
+        <p>各类通用对话 AI 合计提及率超过 55%；携程 AI 相关提及合计约 6.0%，飞猪 AI 相关约 2.5%，专门旅游垂类 AI 产品合计约 1.0%。这提示项目不能只比拼一次回答的流畅度，而应提供长期偏好记忆、跨次行程复用、带时间戳的实时数据、对儿童和老人等硬约束的校验，以及从推荐到预订的透明交接。</p>
+      </section>
+
+      <section class="section reveal" id="needs">
+        <div class="section__head">
+          <span class="section__num">05</span>
+          <div><h2>需求与痛点</h2></div>
+        </div>
+        <p class="lead">最新行业调研将未被满足的痛点归纳为四类：信息实时性断层、物理空间与时间感知失真、AI 幻觉，以及场景适配浅层化。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>痛点</th><th>用户表现</th><th>产品要求</th></tr></thead>
+            <tbody>
+              <tr><td>信息实时性</td><td>票价、营业时间、开放项目、库存与节假日价格更新不及时。</td><td>把价格、库存、营业状态标注来源和更新时间；无实时数据时明确提示。</td></tr>
+              <tr><td>空间与体力</td><td>路线理论可行，实际步行更累；婴儿车通道、坡度和换乘信息缺失。</td><td>把步行时长、坡度、台阶、换乘和婴儿车可通行性作为约束。</td></tr>
+              <tr><td>事实可信度</td><td>酒店名、航班号、票价等信息可能虚构或过期。</td><td>每个关键事实附来源；无法核验的内容不进入可执行清单。</td></tr>
+              <tr><td>情境适配浅层</td><td>系统说“适合带孩子”，但没有考虑婴儿车、洗手间、休息和午睡。</td><td>从同行者结构推导硬约束，主动追问缺失条件并允许确认。</td></tr>
+              <tr><td>偏好无法延续</td><td>用户每次都要重复说明带孩子、讨厌赶路或不吃辣。</td><td>建立可见的个人偏好记忆；区分稳定偏好、临时约束和过期信息。</td></tr>
+              <tr><td>推荐动机不透明</td><td>用户担心排序被商业投放影响，仍回平台二次核实。</td><td>披露排序依据、商业关系和真实评价摘要；允许切换“只看自然推荐”。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>有代表性的用户原声</h3>
+        <div class="quote">
+          <blockquote>“AI 规划的路线理论上最优，实际走起来有一段要翻一座山，步行时间比预估多了一倍。”</blockquote>
+          <cite>用户原声，转引自 S3。用于说明空间与体力感知误差。</cite>
+        </div>
+        <div class="quote">
+          <blockquote>“它要是能记住我上次说过‘带孩子’就好了。”</blockquote>
+          <cite>用户原声，转引自 S3。用于说明持续画像记忆需求。</cite>
+        </div>
+        <div class="quote">
+          <blockquote>“它能不能告诉我信息来源是什么？”</blockquote>
+          <cite>用户原声，转引自 S3。用于说明来源披露需求。</cite>
+        </div>
+
+        <h3>包容性并非边缘需求</h3>
+        <p>Booking.com 覆盖 33 个国家和地区的 27,713 名受访者中，49% 的神经多样性旅行者因自身需求有过负面旅行体验，50% 认为选择受限；66% 对 AI 协助有兴趣，68% 希望有感官友好房间，74% 希望机场和酒店提供更多降噪选择。全球样本中中国样本为 1,007 人。</p>
+      </section>
+
+      <section class="section reveal" id="competition">
+        <div class="section__head">
+          <span class="section__num">06</span>
+          <div><h2>竞争格局</h2></div>
+        </div>
+        <p class="lead">竞争格局分为通用助手、OTA 自研助手和旅游内容或地图工具三类。项目的现实竞争对象不是单一产品，而是用户已经形成的一套跨 App 工作流。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>类型</th><th>代表</th><th>优势</th><th>限制</th></tr></thead>
+            <tbody>
+              <tr><td>通用对话 AI</td><td>豆包、DeepSeek、通义千问等</td><td>使用门槛低、回答灵活，用户提及率合计超过 55%</td><td>实时库存、履约、售后和可追溯性弱</td></tr>
+              <tr><td>OTA AI</td><td>携程问道、携程 AI 行程助手、飞猪“问一问”</td><td>有供应链、交易和评价数据，可生成并修改行程</td><td>用户对 OTA 系 AI 认知度仍低，报告中的相关提及约 6.0% 和 2.5%</td></tr>
+              <tr><td>内容社区与地图</td><td>小红书、抖音、高德、美团等</td><td>真实体验、位置与本地生活信息丰富</td><td>个性化约束、预算与行程闭环分散</td></tr>
+              <tr><td>专门旅游垂类 AI</td><td>各类独立旅游助手</td><td>可针对场景做深</td><td>最新样本中合计提及率约 1.0%，品牌心智尚未形成</td></tr>
+              <tr><td>本项目机会</td><td>持续画像型攻略智能体</td><td>跨次记住用户、解释推荐、兼容现有工具</td><td>需要解决冷启动、隐私和实时数据接入</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>头部产品已经验证多智能体流程</h3>
+        <p>飞猪在 2025 年 4 月推出的“问一问”包含行程助手、路线定制师、交通顾问、酒店顾问、攻略达人、预算管理师等角色，支持通过对话生成交通、酒店、景点、餐饮和预算方案，也支持对局部行程或预算进行调整。这说明“多助手拆解复杂旅行任务”已不是概念验证，项目必须把差异放在个人偏好的长期连续性、硬约束校验和可信依据上。</p>
+        <p>携程公开产品页面将“携程问道”定位为可定制旅行攻略的 AI 旅伴，并显示累计为超过 5,000 万用户提供解答；“AI 行程助手”也提供行程规划与目的地推荐。该数字是产品服务规模表述，不是独立调查中的市场份额或留存率。</p>
+
+        <h3>政策环境支持场景试点</h3>
+        <p>文化和旅游部 2026 年 3 月发布“人工智能+文化和旅游”应用试点通知，明确支持旅游资源精准推荐、行程规划、智能票务预约、智能讲解、自动翻译和智能客服等场景，并要求进行数据治理、技术验证、场景应用和标准研制。项目方向与政策支持对象一致，但同时需要准备数据质量、来源追溯、隐私保护和内容安全机制。</p>
+      </section>
+
+      <section class="section reveal" id="opportunity">
+        <div class="section__head">
+          <span class="section__num">07</span>
+          <div><h2>产品机会</h2></div>
+        </div>
+        <p class="lead">产品机会可以概括为一个定位：让旅游攻略从一次生成变成持续协作。系统不是替用户贴上一个“文艺青年”或“亲子家庭”的标签，而是把反复出现的偏好、本次旅行的硬约束和实时条件分层保存，并在每次推荐时说明依据。</p>
+
+        <div class="key-grid">
+          <div class="key-item"><span class="key-item__index">01 / MEMORY</span><h4>持续需求画像</h4><p>从多次请求中归纳稳定偏好，同时保留本期约束。用户少重复说明，推荐命中率随使用次数提高。</p></div>
+          <div class="key-item"><span class="key-item__index">02 / CONSTRAINT</span><h4>必问约束</h4><p>在生成前补齐同行者、预算、日期、体力、交通、饮食等关键条件，减少“看起来很合适、实际没法执行”的方案。</p></div>
+          <div class="key-item"><span class="key-item__index">03 / EVIDENCE</span><h4>可解释推荐</h4><p>显示推荐理由、信息来源、更新时间、真实评价摘要，降低幻觉风险，缩短用户回平台核查的路径。</p></div>
+          <div class="key-item"><span class="key-item__index">04 / REVISION</span><h4>分段修改</h4><p>只替换某个景点、餐厅或某一天，不推倒整个方案，降低迭代成本，保留已确认选择。</p></div>
+          <div class="key-item"><span class="key-item__index">05 / FRESHNESS</span><h4>实时校验</h4><p>核验营业时间、价格、库存、交通和天气，把方案从内容建议提升为可执行计划。</p></div>
+          <div class="key-item"><span class="key-item__index">06 / HANDOFF</span><h4>交易交接</h4><p>把预订动作交给 OTA 或官方渠道，并保留方案上下文，适应用户现有信任习惯。</p></div>
+        </div>
+
+        <div class="callout">
+          <p>标准化攻略最容易堆叠热门景点，但用户痛点集中在信息不准、路线难走、系统忘记情境和推荐动机不透明。项目更有价值的承诺，是减少决策返工。</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="segments">
+        <div class="section__head">
+          <span class="section__num">08</span>
+          <div><h2>目标用户</h2></div>
+        </div>
+        <p class="lead">优先服务对象应当同时具备较高旅行频次、明确的情境差异和较强的规划成本。以下分群来自公开调研中的显著行为，不代表各群体在总人口中的占比。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>优先级</th><th>用户群</th><th>可观察特征</th><th>核心需求</th><th>产品策略</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>高频短途游中青年</td><td>31—40 岁核心、女性近 60%、个人年收入 10—30 万元；每年 6 次以上周边短途游的比例在部分非一线城市显著更高</td><td>偏好可复用；对预算、体验和交通效率敏感</td><td>首选冷启动人群</td></tr>
+              <tr><td>2</td><td>多代同行家庭</td><td>儿童、老人和成年人的节奏、餐饮、休息与体力约束同时出现</td><td>一次规划需要协调多人；错误成本高</td><td>首版必须覆盖</td></tr>
+              <tr><td>3</td><td>深度体验与小众探索者</td><td>深度沉浸型占样本 19.73%；希望避开人流并获得本地体验</td><td>标准热门清单价值低，需要兴趣与避坑能力</td><td>作为高价值分群</td></tr>
+              <tr><td>4</td><td>无障碍与低刺激旅行者</td><td>全球样本中神经多样性旅行者面临较高负面体验与选择限制</td><td>硬约束多，通用推荐容易失效</td><td>差异化口碑来源</td></tr>
+              <tr><td>5</td><td>临时决策和行中调整者</td><td>飞机取消、天气变化、临时闭馆或预算变化时需要快速重排</td><td>对实时性和可靠性要求高</td><td>第二阶段扩展</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>首版不建议覆盖商务差旅</h3>
+        <p>商务旅行的核心评价是合规、审批和成本控制，与休闲游的兴趣、情绪和同行者平衡不同。2026 年上半年 AI 旅游报告虽同时调查了 3,000 名商务旅行者，但将两类场景合并会稀释产品定义。首版聚焦休闲旅游更容易建立清晰的体验指标，待偏好记忆和实时校验稳定后再扩展。</p>
+      </section>
+
+      <section class="section reveal" id="persona">
+        <div class="section__head">
+          <span class="section__num">09</span>
+          <div><h2>个人画像系统</h2></div>
+        </div>
+        <p class="lead">从每次需求中总结用户形象，技术上可行，产品上却容易产生两个问题：把一次临时偏好误当成长期偏好，以及在用户不知情时推断敏感属性。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>层级</th><th>示例字段</th><th>形成方式</th><th>有效期</th></tr></thead>
+            <tbody>
+              <tr><td>稳定偏好</td><td>旅行风格、内容兴趣、节奏偏好、住宿偏好、餐饮偏好</td><td>多次出现且用户确认</td><td>长期，可修改</td></tr>
+              <tr><td>同行结构</td><td>成人、儿童年龄、老人、宠物、多人分工</td><td>本次请求明确提供</td><td>绑定该次行程</td></tr>
+              <tr><td>硬约束</td><td>预算上限、到达与返程时间、步行动力、无障碍、饮食禁忌</td><td>用户明确提供</td><td>本次有效，可序列复用</td></tr>
+              <tr><td>情境意图</td><td>逃离人群、疗愈、亲子、拍照、文化学习、冒险</td><td>本次对话与历史偏好共同推断</td><td>本次有效</td></tr>
+              <tr><td>证据与置信度</td><td>每次推断的依据、置信度、更新时间</td><td>系统记录并要求确认低置信项</td><td>随数据变化</td></tr>
+              <tr><td>敏感推断</td><td>健康状况、宗教、民族、精确位置等</td><td>不进行非必要推断</td><td>默认不存，必要时单独授权</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>三类记忆必须分开</h3>
+        <p>一次性需求、阶段性状态和稳定偏好不能混在一起。例如“这次带父母旅行”不等于“长期与父母同行”；“本次想住得近”也不等于“永远偏好高价酒店”。系统可以记录这类信息供下次参考，但必须让用户选择是否沿用，并设置到期时间。</p>
+
+        <h3>让用户看得见、改得动、删得掉</h3>
+        <ul class="check-list">
+          <li>首次形成长期偏好时显示“我已记住什么”，允许逐项确认、修改或删除。</li>
+          <li>每次攻略中的“为什么适合你”只引用当前生效的画像字段，不展示用户未授权的敏感推断。</li>
+          <li>低置信推断采用提问而不是直接执行，例如询问“这次也按不吃辣处理吗”。</li>
+          <li>为所有记忆提供有效期和重新确认机制，避免旧偏好永久影响推荐。</li>
+          <li>提供一键关闭个性化记忆和清空历史画像的入口，并说明清除后的影响。</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" id="workflow">
+        <div class="section__head">
+          <span class="section__num">10</span>
+          <div><h2>推荐流程</h2></div>
+        </div>
+        <p class="lead">推荐流程应以“先明确约束，再生成方案，最后校验与交接”为顺序。对画像置信度低或缺失的关键信息，系统应主动追问；对不能实时核验的信息，应降低承诺强度。</p>
+
+        <div class="process-grid" aria-label="个性化攻略生成流程">
+          <div class="process-step"><span class="process-step__num">01</span><h4>理解需求</h4><p>抽取目的地、时间、预算、同行者、兴趣与硬约束，标记缺失项。</p></div>
+          <div class="process-step"><span class="process-step__num">02</span><h4>调用画像</h4><p>只读取相关且未过期的偏好，低置信项不自动执行。</p></div>
+          <div class="process-step"><span class="process-step__num">03</span><h4>追问确认</h4><p>补齐预算、体力、儿童年龄、无障碍和饮食等硬约束。</p></div>
+          <div class="process-step"><span class="process-step__num">04</span><h4>召回候选</h4><p>从 POI、交通、住宿、餐饮、活动和真实评价中召回。</p></div>
+          <div class="process-step"><span class="process-step__num">05</span><h4>实时校验</h4><p>核验价格、库存、营业时间、天气、交通与预约要求。</p></div>
+          <div class="process-step"><span class="process-step__num">06</span><h4>生成与解释</h4><p>按时空可行性排序，展示适配理由、来源和不确定项。</p></div>
+          <div class="process-step"><span class="process-step__num">07</span><h4>用户修订</h4><p>支持按天、按地点、按预算或按某个约束局部重排。</p></div>
+          <div class="process-step"><span class="process-step__num">08</span><h4>保存与交接</h4><p>保存用户确认的偏好，预订跳转 OTA 或官方渠道。</p></div>
+        </div>
+
+        <div class="callout">
+          <p>信任来自可核验，而不是更像真人。关键事实要有来源，推荐要有理由，商业关系要披露，未知项要明确标注。</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="mvp">
+        <div class="section__head">
+          <span class="section__num">11</span>
+          <div><h2>MVP 范围</h2></div>
+        </div>
+        <p class="lead">MVP 应验证“持续画像是否真的改善攻略采纳”，而不是一次性接入过多供应商。首版可选择一个国内城市群或三个目的地。</p>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>优先级</th><th>功能</th><th>验证目的</th><th>最小数据要求</th></tr></thead>
+            <tbody>
+              <tr><td>P0</td><td>需求结构卡与必问约束</td><td>保证方案可执行</td><td>目的地、日期、预算、同行者、体力、饮食、交通</td></tr>
+              <tr><td>P0</td><td>可见的个人偏好记忆</td><td>形成跨次价值</td><td>旅行风格、节奏、兴趣、住宿和餐饮偏好</td></tr>
+              <tr><td>P0</td><td>路线时空校验</td><td>减少走回头路与时间失真</td><td>开放时间、通勤、步行距离、坡度或台阶</td></tr>
+              <tr><td>P0</td><td>来源与更新时间</td><td>减少幻觉和二次核实</td><td>官方票务、地图、天气、真实评价</td></tr>
+              <tr><td>P0</td><td>分段修改</td><td>降低重排成本</td><td>替换单个 POI、单日重排、预算增减</td></tr>
+              <tr><td>P1</td><td>多人偏好折中</td><td>拓展家庭与朋友同行</td><td>不同成员权重、儿童与老人硬约束</td></tr>
+              <tr><td>P1</td><td>异常重规划</td><td>服务行中场景</td><td>闭馆、下雨、延误、预算变化</td></tr>
+              <tr><td>P2</td><td>预订与售后交接</td><td>验证交易路径</td><td>OTA 或官方渠道跳转，不自行承诺库存</td></tr>
+              <tr><td>P2</td><td>离线行程与分享</td><td>提高使用便利</td><td>离线卡片、日历导出、团队共享</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>成功指标</h3>
+        <ul class="check-list">
+          <li>需求完成率：从首次输入到获得可执行方案的用户比例。</li>
+          <li>硬约束错误率：婴儿车、无障碍、预算超限、营业时间冲突等关键错误数量。</li>
+          <li>二次核查率：用户拿到方案后仍需自行搜索价格、时间或位置的比例。</li>
+          <li>局部修改成功率：不重生成全天或全部行程即可完成修改的比例。</li>
+          <li>画像采纳率：系统记住的偏好被用户确认并在下一次沿用或明确拒绝的比例。</li>
+          <li>信任指标：推荐理由理解度、商业推荐识别度、来源可核验性和隐私舒适度。</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" id="requirements">
+        <div class="section__head">
+          <span class="section__num">12</span>
+          <div><h2>需求去重编码</h2></div>
+        </div>
+        <p class="lead">这里列出 50 个互不重复的需求控制项，用于问卷、访谈编码和产品验收。它们不是 50 名新增受访者。O 表示公开研究直接提及的行为或痛点，D 表示由明确场景推导出的设计要求。</p>
+
+        <div class="requirements">
+          <div class="filter-bar" aria-label="需求表筛选">
+            <div class="field field--grow">
+              <label for="requirement-search">搜索需求</label>
+              <input id="requirement-search" type="search" placeholder="输入预算、婴儿车、天气、来源、记忆等关键词">
+            </div>
+            <div class="field">
+              <label for="category-filter">类别</label>
+              <select id="category-filter">
+                <option value="all">全部类别</option>
+                <option value="P">P 规划控制</option>
+                <option value="T">T 时空与实时信息</option>
+                <option value="C">C 同行者</option>
+                <option value="A">A 无障碍与健康</option>
+                <option value="I">I 兴趣</option>
+                <option value="B">B 交易与跨境</option>
+                <option value="R">R 可信度</option>
+                <option value="M">M 画像记忆</option>
+                <option value="D">D 动态调整</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="evidence-filter">证据类型</label>
+              <select id="evidence-filter">
+                <option value="all">全部证据</option>
+                <option value="O">O 直接证据</option>
+                <option value="D">D 设计推论</option>
+              </select>
+            </div>
+            <span class="filter-count" id="filter-count" aria-live="polite">显示 50 / 50 项</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="requirement-table">
+              <thead>
+                <tr><th>编号</th><th>唯一需求</th><th>触发情境</th><th>画像字段</th><th>证据</th></tr>
+              </thead>
+              <tbody id="requirements-body">
+                <tr data-cat="P" data-evidence="D"><td><span class="code">P01</span></td><td>输出总预算及交通、住宿、餐饮、门票分项预算</td><td>预算敏感或出游前比价</td><td>预算上限、可浮动比例</td><td><span class="evidence evidence--d">D · S5</span></td></tr>
+                <tr data-cat="P" data-evidence="D"><td><span class="code">P02</span></td><td>把到达和返程时间作为不可突破的时间边界</td><td>航班、高铁或请假时间固定</td><td>抵达/返程时间</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="P" data-evidence="O"><td><span class="code">P03</span></td><td>按地理顺序安排景点，避免同一路线上来回折返</td><td>一天多个景点</td><td>移动方式、起点/终点</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="P" data-evidence="O"><td><span class="code">P04</span></td><td>按快节奏、适中或慢节奏生成每天活动量</td><td>用户明确说出“不要赶”或“尽量多看”</td><td>节奏偏好</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="P" data-evidence="O"><td><span class="code">P05</span></td><td>只替换一个景点、餐厅或一天，不重生成整份方案</td><td>用户对局部安排不满意</td><td>已锁定项目</td><td><span class="evidence evidence--o">O · S10</span></td></tr>
+                <tr data-cat="P" data-evidence="D"><td><span class="code">P06</span></td><td>给出两到三个取舍不同的方案供比较</td><td>预算、舒适度和覆盖面冲突</td><td>决策优先级</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+
+                <tr data-cat="T" data-evidence="O"><td><span class="code">T01</span></td><td>核验景点当天是否开放、闭园时间及临时停业</td><td>临近出游或节假日</td><td>目的地、日期</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="T" data-evidence="O"><td><span class="code">T02</span></td><td>显示票价、库存和报价的更新时间</td><td>需要购买门票或预约</td><td>票种、人数、日期</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="T" data-evidence="O"><td><span class="code">T03</span></td><td>提示步行距离、耗时、坡度、台阶和海拔变化</td><td>老人、儿童或体力有限</td><td>步行动力、同行者</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="T" data-evidence="D"><td><span class="code">T04</span></td><td>列出公共交通换乘、首末班和最后一公里步行</td><td>非自驾出行</td><td>交通偏好、行李量</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="T" data-evidence="D"><td><span class="code">T05</span></td><td>按实时排队和客流热度调整游览顺序</td><td>热门景区或高峰日</td><td>时间弹性、拥挤容忍度</td><td><span class="evidence evidence--d">D · S5</span></td></tr>
+                <tr data-cat="T" data-evidence="D"><td><span class="code">T06</span></td><td>为下雨、高温或大风提供室内替代路线</td><td>天气可能影响户外活动</td><td>天气敏感度、室内偏好</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="T" data-evidence="D"><td><span class="code">T07</span></td><td>识别法定节假日、调休和季节性价格变化</td><td>节庆、寒暑假或周末出行</td><td>可出行日期、预算</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+
+                <tr data-cat="C" data-evidence="O"><td><span class="code">C01</span></td><td>标明婴儿车可通行路段、母婴室和无障碍卫生间</td><td>带婴幼儿同行</td><td>儿童年龄、推车需求</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="C" data-evidence="D"><td><span class="code">C02</span></td><td>控制老人步行总量并安排座椅、电梯和休息点</td><td>老人同行</td><td>老人体力、步行上限</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="C" data-evidence="O"><td><span class="code">C03</span></td><td>按儿童年龄选择活动时长与互动方式</td><td>亲子旅行</td><td>儿童年龄、兴趣</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="C" data-evidence="D"><td><span class="code">C04</span></td><td>平衡多代同行成员的不同兴趣和作息</td><td>家庭成员共同出游</td><td>成员偏好、优先级</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="C" data-evidence="D"><td><span class="code">C05</span></td><td>多人同行时允许一个人离队后重新汇合</td><td>朋友或家庭临时分开行动</td><td>集合点、联系方式不存储</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="C" data-evidence="D"><td><span class="code">C06</span></td><td>筛选宠物友好交通、住宿、餐厅和景点</td><td>携带宠物</td><td>宠物种类、体型</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+
+                <tr data-cat="A" data-evidence="O"><td><span class="code">A01</span></td><td>按轮椅可达性筛选完整路线，而不只标注单个入口</td><td>轮椅或行动障碍用户</td><td>无障碍等级</td><td><span class="evidence evidence--o">O · S6</span></td></tr>
+                <tr data-cat="A" data-evidence="O"><td><span class="code">A02</span></td><td>提供低刺激、安静、可随时休息的空间</td><td>神经多样性或感官敏感</td><td>声音/人流敏感度</td><td><span class="evidence evidence--o">O · S6</span></td></tr>
+                <tr data-cat="A" data-evidence="D"><td><span class="code">A03</span></td><td>标注卫生间、饮水、充电和休息区位置</td><td>长时间户外或亲子出行</td><td>同行者、活动时长</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="A" data-evidence="D"><td><span class="code">A04</span></td><td>处理素食、清真、过敏原和忌口等饮食约束</td><td>餐饮推荐</td><td>饮食规则、严重程度</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="A" data-evidence="O"><td><span class="code">A05</span></td><td>显示附近医院、药店和紧急联系信息</td><td>健康风险或突发情况</td><td>仅在本次行程中临时使用</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+
+                <tr data-cat="I" data-evidence="O"><td><span class="code">I01</span></td><td>按旅行风格而非热门榜单组织景点和活动</td><td>用户不想走普通游客路线</td><td>风格、兴趣强度</td><td><span class="evidence evidence--o">O · S5</span></td></tr>
+                <tr data-cat="I" data-evidence="D"><td><span class="code">I02</span></td><td>提供文化背景、参观重点和适宜停留时长</td><td>历史人文目的地</td><td>文化兴趣、知识深度</td><td><span class="evidence evidence--d">D · S5</span></td></tr>
+                <tr data-cat="I" data-evidence="O"><td><span class="code">I03</span></td><td>区分轻松户外、挑战户外和高风险项目的体力要求</td><td>自然景区或户外活动</td><td>体能、风险承受度</td><td><span class="evidence evidence--o">O · S6</span></td></tr>
+                <tr data-cat="I" data-evidence="D"><td><span class="code">I04</span></td><td>根据拍摄偏好推荐时段、机位和替代地点</td><td>摄影或内容创作需求</td><td>摄影偏好、日出日落</td><td><span class="evidence evidence--d">D · S5</span></td></tr>
+                <tr data-cat="I" data-evidence="O"><td><span class="code">I05</span></td><td>提供夜间开放、夜市和夜游路线</td><td>希望体验夜间旅游</td><td>夜游偏好、安全约束</td><td><span class="evidence evidence--o">O · S6</span></td></tr>
+                <tr data-cat="I" data-evidence="O"><td><span class="code">I06</span></td><td>推荐少游客的小众替代点并说明替代理由</td><td>热门景点拥挤或不合适</td><td>拥挤容忍度、兴趣</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+
+                <tr data-cat="B" data-evidence="D"><td><span class="code">B01</span></td><td>核验签证、入境材料和预约要求</td><td>跨境旅行</td><td>国籍、目的地</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="B" data-evidence="D"><td><span class="code">B02</span></td><td>显示汇率、境外支付方式和取现地点</td><td>跨境消费</td><td>预算币种</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="B" data-evidence="D"><td><span class="code">B03</span></td><td>把行李寄存与交通衔接纳入路线</td><td>退房后继续游览或转场</td><td>行李件数、车站/机场</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="B" data-evidence="O"><td><span class="code">B04</span></td><td>提供可点击的 OTA 或官方预订渠道并保留行程上下文</td><td>用户准备交易</td><td>不存储支付信息</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="B" data-evidence="O"><td><span class="code">B05</span></td><td>说明改签、退订和售后入口</td><td>行程可能变化</td><td>订单归属渠道</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+
+                <tr data-cat="R" data-evidence="O"><td><span class="code">R01</span></td><td>关键事实展示官方或可信来源及更新时间</td><td>价格、时间、位置或规则</td><td>无</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="R" data-evidence="O"><td><span class="code">R02</span></td><td>展示真实评价摘要，并保留负面信息</td><td>选择酒店、餐厅或景点</td><td>评价偏好</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="R" data-evidence="O"><td><span class="code">R03</span></td><td>披露商业推广、排序依据和利益关系</td><td>用户怀疑推荐被投放影响</td><td>无</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="R" data-evidence="O"><td><span class="code">R04</span></td><td>对无法核验的信息明确标注不确定性</td><td>数据缺失或冲突</td><td>无</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+
+                <tr data-cat="M" data-evidence="O"><td><span class="code">M01</span></td><td>记住多次出现的旅行风格并允许用户修改</td><td>第二次及以后规划</td><td>稳定偏好、证据</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="M" data-evidence="O"><td><span class="code">M02</span></td><td>记住同行者结构，但每次确认是否沿用</td><td>家庭或固定伙伴出行</td><td>同行结构、有效期</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="M" data-evidence="D"><td><span class="code">M03</span></td><td>低置信推断先提问，不直接写入长期画像</td><td>信息来自间接表述</td><td>置信度、确认状态</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="M" data-evidence="D"><td><span class="code">M04</span></td><td>旧偏好到期后重新确认</td><td>长时间未使用或人生阶段变化</td><td>更新时间、有效期</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+                <tr data-cat="M" data-evidence="D"><td><span class="code">M05</span></td><td>不把健康、宗教、民族等敏感信息作为默认画像字段</td><td>非必要推断</td><td>单独授权和用途</td><td><span class="evidence evidence--d">D · 合规判断</span></td></tr>
+                <tr data-cat="M" data-evidence="D"><td><span class="code">M06</span></td><td>支持查看、纠正、关闭和删除个人偏好记忆</td><td>用户担心隐私或推荐僵化</td><td>记忆可见性、授权状态</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+
+                <tr data-cat="D" data-evidence="O"><td><span class="code">D01</span></td><td>航班或火车延误后自动重排接续行程</td><td>行中交通异常</td><td>订单时间、目的地</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="D" data-evidence="O"><td><span class="code">D02</span></td><td>临时闭馆或天气变化后替换当天活动</td><td>行中计划失效</td><td>地理范围、开放状态</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="D" data-evidence="O"><td><span class="code">D03</span></td><td>丢失证件或突发问题时给出附近服务点与办理流程</td><td>紧急情况</td><td>不长期保留敏感身份信息</td><td><span class="evidence evidence--o">O · S3</span></td></tr>
+                <tr data-cat="D" data-evidence="D"><td><span class="code">D04</span></td><td>预算变化后自动降低或升级住宿、餐饮和活动</td><td>费用超支或临时加预算</td><td>原预算、浮动范围</td><td><span class="evidence evidence--d">D · S10</span></td></tr>
+                <tr data-cat="D" data-evidence="D"><td><span class="code">D05</span></td><td>提供可离线保存的当日行程与关键联系方式</td><td>网络不稳定或出境漫游</td><td>只保存本次必要信息</td><td><span class="evidence evidence--d">D · S3</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-result" id="empty-result">没有符合当前筛选条件的需求。</div>
+          <p class="small">编码说明：P 规划控制，T 时空与实时信息，C 同行者，A 无障碍与健康，I 兴趣，B 交易与跨境，R 可信度，M 画像记忆，D 动态调整。每条只保留一个独立触发条件或产品动作。</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="validation">
+        <div class="section__head">
+          <span class="section__num">13</span>
+          <div><h2>一手调研方案</h2></div>
+        </div>
+        <p class="lead">现有数据足以支持方向判断，但不足以证明本项目原型优于通用 AI 或 OTA 助手。下一步应完成 1,200 份有效问卷、40 名深访对象和 12 名可用性测试参与者。</p>
+
+        <div class="stat-grid">
+          <div class="stat"><strong>1,200</strong><span>目标有效问卷，95% 置信区间最大约 ±2.8 个百分点</span></div>
+          <div class="stat"><strong>40</strong><span>四类情境深访，每类 10 人</span></div>
+          <div class="stat"><strong>12</strong><span>可用性测试参与者，分为三类用户</span></div>
+        </div>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>年龄段</th><th>目标有效样本</th><th>比例</th><th>抽样用途</th></tr></thead>
+            <tbody>
+              <tr><td>18—30 岁</td><td>300</td><td>25%</td><td>覆盖学生、初入职场与单人旅行</td></tr>
+              <tr><td>31—40 岁</td><td>420</td><td>35%</td><td>高频周边游与亲子家庭概率较高</td></tr>
+              <tr><td>41—55 岁</td><td>300</td><td>25%</td><td>多代同行与中长线需求</td></tr>
+              <tr><td>56 岁及以上</td><td>180</td><td>15%</td><td>银发旅行、无障碍与慢节奏需求</td></tr>
+              <tr><td>合计</td><td>1,200</td><td>100%</td><td>全国线上样本，设置地域和性别配额</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>配套的定性样本</h3>
+        <p>40 名深访按 4 类情境各 10 人：婴儿车或儿童同行、老人同行、无障碍或感官敏感、朋友多人同行。12 名可用性测试参与者按“通用 AI 熟练用户、OTA 重度用户、低频规划者”三类分组。深访用于发现需求语义和触发条件，可用性测试用于观察是否真的减少核查与修改成本。</p>
+
+        <h3>问卷结构</h3>
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>模块</th><th>内容</th><th>题量或方法</th><th>目的</th></tr></thead>
+            <tbody>
+              <tr><td>A 旅行与工具使用</td><td>最近一次旅行、规划时间、信息来源、AI 使用环节</td><td>8—10 题</td><td>建立行为基线</td></tr>
+              <tr><td>B 痛点频率</td><td>信息过期、路线难走、情境遗忘、推荐不可信等</td><td>MaxDiff</td><td>降低重复题目和排序偏差</td></tr>
+              <tr><td>C 情境选择实验</td><td>随机呈现亲子、老人、无障碍、预算、雨天等场景</td><td>6—8 情景</td><td>识别硬约束优先级</td></tr>
+              <tr><td>D 原型任务</td><td>生成、解释、局部修改、来源核验、预订交接</td><td>5 项任务</td><td>测完成率、时间和错误</td></tr>
+              <tr><td>E 画像与隐私</td><td>记忆意愿、敏感字段、修改与删除、使用边界</td><td>6—8 题</td><td>设计授权和可见性</td></tr>
+              <tr><td>F 支付与人群</td><td>订阅、单次付费、交易佣金接受度；年龄地域等</td><td>6 题</td><td>分层分析</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>去重与质量控制</h3>
+        <ul class="check-list">
+          <li>开放式需求先按“情境、目标、约束、动作”标准化，再由两名编码者独立归类；Krippendorff’s alpha 建议不低于 0.80。</li>
+          <li>同一用户重复表达同一约束时只计一次；语义相近但影响动作不同的需求保留为不同编码。</li>
+          <li>设置注意力题、最短答题时长和设备去重，排除逻辑冲突、重复提交和机械作答。</li>
+          <li>报告每个分群的样本数与置信区间；比例低于 10% 的结论不单独外推。</li>
+          <li>预注册主要指标和假设，避免看到结果后只报告有利题项。</li>
+        </ul>
+      </section>
+
+      <section class="section reveal" id="risks">
+        <div class="section__head">
+          <span class="section__num">14</span>
+          <div><h2>风险与结论</h2></div>
+        </div>
+
+        <div class="summary-wrap">
+          <table class="summary-table">
+            <thead><tr><th>风险</th><th>可能后果</th><th>控制措施</th></tr></thead>
+            <tbody>
+              <tr><td>过度画像与隐私</td><td>用户不知道系统记住了什么，或敏感属性被推断</td><td>分层记忆、可见可改可删、敏感信息最小化、保存依据与有效期</td></tr>
+              <tr><td>信息幻觉</td><td>错误票价、酒店名、航班号或营业时间造成损失</td><td>关键事实来源校验；无实时数据时降低承诺；冲突信息并列提示</td></tr>
+              <tr><td>商业排序污染</td><td>推荐以佣金而非适配度为主导</td><td>商业关系披露；自然推荐开关；排序理由审计</td></tr>
+              <tr><td>冷启动</td><td>首次使用缺少画像，推荐仍像普通模板</td><td>短问句补齐硬约束；用本次确认偏好代替过度推断</td></tr>
+              <tr><td>上下文混淆</td><td>一次临时需求被误记成永久偏好</td><td>区分临时、阶段和稳定偏好；到期复核</td></tr>
+              <tr><td>实时数据成本</td><td>票务、库存、天气和交通接口成本高</td><td>从一个目的地群起步；缓存加时间戳；无法接入时明确边界</td></tr>
+              <tr><td>评价偏差</td><td>在线样本高估 AI 接受度</td><td>补充低频用户与银发群体线下访谈；报告样本局限</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>最终判断</h3>
+        <p>旅游攻略智能体具备明确的市场基础，但竞争已经进入产品实操阶段。持续需求画像可以成为差异点，前提是系统把偏好当作有证据、有有效期、可由用户控制的约束，而不是神秘的人格标签。</p>
+        <p>项目最值得验证的不是“能否生成更长的攻略”，而是能否让硬约束错误更少、用户二次核查更少、局部修改更快，并在推荐与预订之间建立可追溯的信任。</p>
+
+        <div class="callout">
+          <p>建议采用“双轨验证”：产品侧用一个目的地群完成需求卡、画像记忆、时空校验和来源披露的可用性测试；研究侧同步完成 1,200 份问卷和 40 名深访。只有两组证据都通过，才值得扩大供应商接入和营销投入。</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="sources">
+        <div class="section__head">
+          <span class="section__num">15</span>
+          <div><h2>来源与核验记录</h2></div>
+        </div>
+        <p>链接与关键数值于 2026 年 11 月 29 日核验。报告中的数据保持原报告时间与口径；由公开数据推导的产品建议在正文中明确标注。</p>
+
+        <div class="source-grid">
+          <article class="source" id="source-s1">
+            <span class="source__code">S1 · OFFICIAL STATISTICS</span>
+            <h4>国家统计局：中华人民共和国 2025 年国民经济和社会发展统计公报</h4>
+            <p>国内出游 65.2 亿人次、总花费 6.3003 万亿元；旅游数据来源标注为文化和旅游部。发布日期 2026-02-28。</p>
+            <a href="https://www.stats.gov.cn/sj/zxfbhjd/202602/t20260228_1962662.html" target="_blank" rel="noreferrer">stats.gov.cn</a>
+          </article>
+          <article class="source" id="source-s2">
+            <span class="source__code">S2 · INTERNET USERS</span>
+            <h4>中国互联网络信息中心：第 57 次中国互联网络发展状况统计报告</h4>
+            <p>网民 11.25 亿；在线旅行预订用户 5.15 亿，占网民 45.8%。在线旅行预订数据亦见中国旅游新闻网 2026-06-10 报道。</p>
+            <a href="http://www3.cnnic.cn/n4/2026/0304/c88-11549.html" target="_blank" rel="noreferrer">cnnic.cn</a>
+          </article>
+          <article class="source" id="source-s3">
+            <span class="source__code">S3 · PRIMARY USER SURVEY</span>
+            <h4>环球旅讯研究院：2026 下半年中国 AI 旅游应用趋势洞察报告（休闲旅游篇）</h4>
+            <p>n=3,000；全国各线级城市配额抽样；调研 2026-08-25 至 2026-09-03。AI 搜索、复核、信任来源、产品提及率与四类痛点均来自该篇。</p>
+            <a href="https://www1.traveldaily.cn/article/190940" target="_blank" rel="noreferrer">traveldaily.cn</a>
+          </article>
+          <article class="source" id="source-s4">
+            <span class="source__code">S4 · INDUSTRY SURVEY</span>
+            <h4>环球旅讯研究院：2026 上半年 AI 旅游应用趋势洞察报告</h4>
+            <p>休闲与商务旅行者各 3,000 份，旅游企业 87 份，合计 6,087 份；用于说明场景边界和行业应用。</p>
+            <a href="https://m.traveldaily.cn/article/189834/" target="_blank" rel="noreferrer">traveldaily.cn</a>
+          </article>
+          <article class="source" id="source-s5">
+            <span class="source__code">S5 · CONSUMER TREND</span>
+            <h4>环球旅讯研究院：2025—2026 中国旅游消费趋势</h4>
+            <p>n=3,000；调研 2025-10-25 至 2025-11-07；城市、性别和收入配额；用于旅行风格、目的地决策和 AI 使用趋势。</p>
+            <a href="https://m.traveldaily.cn/article/189128/" target="_blank" rel="noreferrer">traveldaily.cn</a>
+          </article>
+          <article class="source" id="source-s6">
+            <span class="source__code">S6 · GLOBAL SURVEY</span>
+            <h4>Booking.com：Travel Reinvented — 2025 Travel Predictions</h4>
+            <p>n=27,713，覆盖 33 个国家和地区，其中中国样本 n=1,007；2024 年 7—8 月在线调查。</p>
+            <a href="https://www.booking.com/articles/travelpredictions2025.en-gb.html" target="_blank" rel="noreferrer">booking.com</a>
+          </article>
+          <article class="source" id="source-s7">
+            <span class="source__code">S7 · INDUSTRY REPORT</span>
+            <h4>中国旅游研究院：中国旅行服务业发展报告 2025</h4>
+            <p>行业报告，非概率抽样；说明旅行社产品创新、在线旅行 AI 应用、服务同质化与供需问题。</p>
+            <a href="https://www.ctaweb.org.cn/xsjl/10022.html" target="_blank" rel="noreferrer">ctaweb.org.cn</a>
+          </article>
+          <article class="source" id="source-s8">
+            <span class="source__code">S8 · POLICY</span>
+            <h4>文化和旅游部：“人工智能+文化和旅游”应用试点通知</h4>
+            <p>政策文件；明确旅游资源精准推荐、行程规划、智能票务、数据治理和标准研制等方向。发布日期 2026-03-25。</p>
+            <a href="https://zwgk.mct.gov.cn/zfxxgkml/kjjy/202603/t20260325_965136.html" target="_blank" rel="noreferrer">mct.gov.cn</a>
+          </article>
+          <article class="source" id="source-s9">
+            <span class="source__code">S9 · PRODUCT</span>
+            <h4>携程：携程问道及 AI 行程助手公开产品页</h4>
+            <p>产品公开资料；页面显示累计为超过 5,000 万用户提供解答。该数字不能解释为市场份额或留存率。</p>
+            <a href="https://www.ctrip.com/wendao/openclaw" target="_blank" rel="noreferrer">ctrip.com</a>
+          </article>
+          <article class="source" id="source-s10">
+            <span class="source__code">S10 · PRODUCT</span>
+            <h4>杭州市余杭区人民政府：飞猪发布旅行 AI 新产品“问一问”</h4>
+            <p>公开报道；说明多助手分工、预算调节、亲子注意事项和局部修改能力。发布日期 2025-04-18。</p>
+            <a href="https://www.yuhang.gov.cn/art/2025/4/18/art_1532128_59138280.html" target="_blank" rel="noreferrer">yuhang.gov.cn</a>
+          </article>
+        </div>
+
+        <h3>核验说明</h3>
+        <p>本报告未执行新的消费者问卷，因此没有把推断的需求数量写成受访者数量。不同报告的问法、时间和分母不同，不进行跨报告加总或严格漏斗计算。用户原声只用于解释痛点，不用于计算发生率。产品能力采用官方产品页或政府转载的公开报道，未做独立性能测试。后续调研应归档问卷原始数据、编码簿、去重记录和统计脚本。</p>
+      </section>
+
+      <footer class="footer">
+        <p>个性化旅游攻略智能体市场调研报告 · 数据核验至 2026-11-29 · 二手研究与公开资料版</p>
+      </footer>
+    </main>
+  </div>
+
+  <noscript>
+    <p style="max-width: 800px; margin: 20px auto; color: #9a4b42;">JavaScript 未启用。报告正文和 50 项需求仍可阅读，但目录高亮、主题切换和需求筛选不可用。</p>
+  </noscript>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const printButton = document.getElementById("print-button");
+      const progressBar = document.getElementById("progress-bar");
+      const searchInput = document.getElementById("requirement-search");
+      const categoryFilter = document.getElementById("category-filter");
+      const evidenceFilter = document.getElementById("evidence-filter");
+      const filterCount = document.getElementById("filter-count");
+      const emptyResult = document.getElementById("empty-result");
+      const requirementRows = Array.from(document.querySelectorAll("#requirements-body tr"));
+
+      const preferredTheme = () => {
+        const stored = localStorage.getItem("travel-report-theme");
+        if (stored === "light" || stored === "dark") return stored;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      };
+
+      const applyTheme = (theme) => {
+        root.dataset.theme = theme;
+        themeToggle.setAttribute("aria-label", theme === "dark" ? "切换到浅色主题" : "切换到深色主题");
+      };
+
+      applyTheme(preferredTheme());
+
+      themeToggle.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("travel-report-theme", next);
+      });
+
+      printButton.addEventListener("click", () => window.print());
+
+      const updateProgress = () => {
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = height > 0 ? Math.min(100, Math.max(0, (window.scrollY / height) * 100)) : 0;
+        progressBar.style.width = progress + "%";
+      };
+
+      let progressQueued = false;
+      window.addEventListener("scroll", () => {
+        if (progressQueued) return;
+        progressQueued = true;
+        requestAnimationFrame(() => {
+          updateProgress();
+          progressQueued = false;
+        });
+      }, { passive: true });
+      updateProgress();
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc a"));
+      const sections = Array.from(document.querySelectorAll("main .section[id]"));
+      const setActiveSection = (id) => {
+        tocLinks.forEach((link) => {
+          const active = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]) setActiveSection(visible[0].target.id);
+        }, { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.15, 0.4] });
+        sections.forEach((section) => sectionObserver.observe(section));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+        document.querySelectorAll(".reveal").forEach((section) => revealObserver.observe(section));
+      } else {
+        document.querySelectorAll(".reveal").forEach((section) => section.classList.add("is-visible"));
+      }
+
+      document.querySelectorAll(".mobile-toc a").forEach((link) => {
+        link.addEventListener("click", () => {
+          const details = link.closest("details");
+          if (details) details.open = false;
+        });
+      });
+
+      const filterRequirements = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        const category = categoryFilter.value;
+        const evidence = evidenceFilter.value;
+        let visibleCount = 0;
+
+        requirementRows.forEach((row) => {
+          const matchesQuery = !query || row.textContent.toLowerCase().includes(query);
+          const matchesCategory = category === "all" || row.dataset.cat === category;
+          const matchesEvidence = evidence === "all" || row.dataset.evidence === evidence;
+          const visible = matchesQuery && matchesCategory && matchesEvidence;
+          row.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+
+        filterCount.textContent = `显示 ${visibleCount} / ${requirementRows.length} 项`;
+        emptyResult.classList.toggle("is-visible", visibleCount === 0);
+      };
+
+      searchInput.addEventListener("input", filterRequirements);
+      categoryFilter.addEventListener("change", filterRequirements);
+      evidenceFilter.addEventListener("change", filterRequirements);
+      filterRequirements();
+    })();
+  </script>
+</body>
+</html>
